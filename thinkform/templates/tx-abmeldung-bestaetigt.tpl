@@ -2,6 +2,7 @@
   ThinkForm – „Abmeldung bestätigt“. Listmonk: Vorlagen → Neu → Typ „Transaktional“.
   Design: Figma 653:7897 (Desktop) / 653:7928 (Mobile).
   Wird nicht von Listmonk selbst verschickt, sondern per API (POST /api/tx, template_id = diese Vorlage),
+  Achtung: Transaktionsvorlagen kennen kein RootURL, deshalb stehen die Adressen fest drin.
   z. B. aus n8n nach der Abmeldung. Betreff in der Vorlage: „Sie haben sich vom ThinkForm-Newsletter abgemeldet“.
 */ -}}
 <!doctype html>
@@ -54,7 +55,7 @@
           </td></tr>
           <tr><td class="tf-gap" style="padding:0 0 40px 0;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td width="64" height="64" align="center" valign="middle" bgcolor="#fff1e9" style="width:64px;height:64px;border-radius:32px;background:#fff1e9;"><img src="{{ RootURL }}/public/static/thinkform/icon-x.png" width="28" height="28" alt="" style="display:block;width:28px;height:28px;border:0;"></td>
+              <td width="64" height="64" align="center" valign="middle" bgcolor="#fff1e9" style="width:64px;height:64px;border-radius:32px;background:#fff1e9;"><img src="https://listmonk-media.thinkform.studio/icon-x.png" width="28" height="28" alt="" style="display:block;width:28px;height:28px;border:0;"></td>
             </tr></table>
           </td></tr>
           <tr><td style="padding:0 0 16px 0;">
@@ -66,13 +67,6 @@
           <tr><td style="padding:0 0 8px 0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:20px;font-weight:600;line-height:1.25;color:#2d3239;">Versehentlich abgemeldet?</td></tr>
           <tr><td class="tf-gap" style="padding:0 0 40px 0;">
             <p style="margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#5f646d;">Kein Problem – mit einem Klick sind Sie wieder dabei.</p>
-          </td></tr>
-          <tr><td>
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="tf-btn"><tr>
-              <td align="center" style="border-radius:999px;border:1px solid #dddbd7;">
-                <a href="https://thinkform.studio/insights" style="display:inline-block;padding:16px 32px;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;line-height:20px;color:#2d3239;text-decoration:none;border-radius:999px;">Wieder anmelden&nbsp;&nbsp;&nbsp;<img src="{{ RootURL }}/public/static/thinkform/arrow-ink.png" width="20" height="20" alt="" style="display:inline-block;width:20px;height:20px;border:0;vertical-align:-4px;"></a>
-              </td>
-            </tr></table>
           </td></tr>
         </table>
       </td></tr>

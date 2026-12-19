@@ -2,6 +2,7 @@
   ThinkForm – „Anmeldung bestätigt“ (Willkommensmail). Listmonk: Vorlagen → Neu → Typ „Transaktional“.
   Design: Figma 653:7837 (Desktop) / 653:7867 (Mobile).
   Wird nicht von Listmonk selbst verschickt, sondern per API (POST /api/tx, template_id = diese Vorlage),
+  Achtung: Transaktionsvorlagen kennen kein RootURL, deshalb stehen die Adressen fest drin.
   z. B. aus n8n nach der Bestätigung. Betreff in der Vorlage: „Willkommen beim ThinkForm-Newsletter“.
 */ -}}
 <!doctype html>
@@ -54,7 +55,7 @@
           </td></tr>
           <tr><td class="tf-gap" style="padding:0 0 40px 0;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td width="64" height="64" align="center" valign="middle" bgcolor="#fff1e9" style="width:64px;height:64px;border-radius:32px;background:#fff1e9;"><img src="{{ RootURL }}/public/static/thinkform/icon-sparkle.png" width="28" height="28" alt="" style="display:block;width:28px;height:28px;border:0;"></td>
+              <td width="64" height="64" align="center" valign="middle" bgcolor="#fff1e9" style="width:64px;height:64px;border-radius:32px;background:#fff1e9;"><img src="https://listmonk-media.thinkform.studio/icon-mail.png" width="28" height="28" alt="" style="display:block;width:28px;height:28px;border:0;"></td>
             </tr></table>
           </td></tr>
           <tr><td style="padding:0 0 16px 0;">
@@ -70,7 +71,7 @@
           <tr><td>
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="tf-btn"><tr>
               <td align="center" bgcolor="#ff5500" style="border-radius:999px;background:#ff5500;">
-                <a href="https://thinkform.studio/insights" style="display:inline-block;padding:16px 32px;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">Zu den Insights&nbsp;&nbsp;&nbsp;<img src="{{ RootURL }}/public/static/thinkform/arrow-white.png" width="20" height="20" alt="" style="display:inline-block;width:20px;height:20px;border:0;vertical-align:-4px;"></a>
+                <a href="https://thinkform.studio/insights" style="display:inline-block;padding:16px 32px;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">Zu den Insights&nbsp;&nbsp;&nbsp;<img src="https://listmonk-media.thinkform.studio/arrow-white.png" width="20" height="20" alt="" style="display:inline-block;width:20px;height:20px;border:0;vertical-align:-4px;"></a>
               </td>
             </tr></table>
           </td></tr>
@@ -82,7 +83,7 @@
           <a href="https://thinkform.studio/impressum" style="color:#555961;text-decoration:underline;">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://thinkform.studio/datenschutz" style="color:#555961;text-decoration:underline;">Datenschutz</a>
         </p>
         <p style="margin:0 0 16px 0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;">Sie erhalten diese E-Mail, weil Sie sich auf thinkform.studio für den Newsletter angemeldet haben.</p>
-        <p style="margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;"><a href="{{ RootURL }}/subscription/00000000-0000-0000-0000-000000000000/{{ .Subscriber.UUID }}" style="color:#22252b;text-decoration:underline;">Newsletter abbestellen</a></p>
+        <p style="margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;"><a href="https://listmonk.thinkform.studio/subscription/00000000-0000-0000-0000-000000000000/{{ .Subscriber.UUID }}" style="color:#22252b;text-decoration:underline;">Newsletter abbestellen</a></p>
         <p style="margin:0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;">ThinkForm Studio · 75 E 3rd St, Ste 7 · Sheridan, WY 82801<br>© {{ Date "2006" }} ThinkForm LLC. Alle Rechte vorbehalten.</p>
       </td></tr>
     </table>
