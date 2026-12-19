@@ -1,0 +1,129 @@
+<!--
+  ThinkForm – Bausteine für den Kampagneninhalt (Figma 652:7621 „Mail-Bausteine“, Beispiel-Ausgabe 653:7639).
+  Verwendung: Kampagne mit Vorlage „ThinkForm Newsletter“ anlegen, Format „HTML“ wählen und die benötigten
+  Bausteine untereinander einfügen. Texte, Links und Bild-URLs anpassen (Bilder unter „Medien“ hochladen).
+  Jeder Baustein bringt seinen Abstand nach unten (40 px, mobil 32 px) selbst mit; beim letzten Baustein
+  darf er bleiben. Links in Kampagnen zählt Listmonk automatisch, wenn „@TrackLink“ angehängt wird,
+  z. B. href="https://thinkform.studio/insights/…@TrackLink".
+-->
+
+<!-- BAUSTEIN: Intro (Headline + Text) -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td style="padding:0 0 16px 0;">
+    <h1 class="tf-headline" style="margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:32px;font-weight:500;line-height:1.15;letter-spacing:-0.8px;color:#2d3239;">Impulse für die digitale Zukunft.</h1>
+  </td></tr>
+  <tr><td class="tf-gap" style="padding:0 0 40px 0;">
+    <p style="margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#5f646d;">Hallo, schön, dass Sie dabei sind. In dieser Ausgabe geht es um Barrierefreiheit, skalierbare Design Systems und darum, wo KI im Produktalltag wirklich hilft.</p>
+  </td></tr>
+</table>
+
+<!-- BAUSTEIN: Artikel-Teaser groß (Bild 544 × 377 px, am besten 1088 × 754 hochladen) -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td style="padding:0 0 16px 0;">
+    <a href="https://thinkform.studio/insights/"><img src="https://listmonk.thinkform.studio/uploads/teaser-gross.jpg" width="544" alt="" style="display:block;width:100%;max-width:544px;height:auto;border:0;border-radius:16px;"></a>
+  </td></tr>
+  <tr><td style="padding:0 0 8px 0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#5f646d;">Insight · 5 Min. Lesezeit</td></tr>
+  <tr><td style="padding:0 0 8px 0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:20px;font-weight:600;line-height:1.25;color:#2d3239;">Barrierefreiheit wird Pflicht: Was das BFSG für Ihre Website bedeutet</td></tr>
+  <tr><td style="padding:0 0 8px 0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#5f646d;">Seit Juni 2025 gelten neue Anforderungen. Ich zeige, welche Seiten betroffen sind und wo Sie anfangen sollten.</td></tr>
+  <tr><td class="tf-gap" style="padding:0 0 40px 0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;">
+    <a href="https://thinkform.studio/insights/" style="color:#c74200;text-decoration:underline;">Artikel lesen</a>&nbsp;<img src="{{ RootURL }}/public/static/thinkform/arrow-link.png" width="16" height="16" alt="" style="display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;">
+  </td></tr>
+</table>
+
+<!-- BAUSTEIN: Trenner -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td class="tf-gap" style="padding:8px 0 48px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#dddbd7" style="height:1px;line-height:1px;font-size:1px;background:#dddbd7;">&nbsp;</td></tr></table>
+  </td></tr>
+</table>
+
+<!-- BAUSTEIN: Artikel-Teaser kompakt (Bild quadratisch 112 px, am besten 224 × 224 hochladen) -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td class="tf-gap" style="padding:0 0 40px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="tf-thumb" width="112" valign="middle" style="width:112px;padding:0 20px 0 0;">
+        <a href="https://thinkform.studio/insights/"><img src="https://listmonk.thinkform.studio/uploads/teaser-klein-1.jpg" width="112" height="112" alt="" style="display:block;width:112px;height:112px;border:0;border-radius:12px;object-fit:cover;"></a>
+      </td>
+      <td valign="middle" style="font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+        <p style="margin:0 0 6px 0;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#5f646d;">Insight · 4 Min.</p>
+        <p style="margin:0 0 6px 0;font-size:20px;font-weight:600;line-height:1.25;color:#2d3239;">Design Systems skalieren: drei Lektionen aus der Praxis</p>
+        <p style="margin:0;font-size:15px;font-weight:600;line-height:1.5;"><a href="https://thinkform.studio/insights/" style="color:#c74200;text-decoration:underline;">Artikel lesen</a>&nbsp;<img src="{{ RootURL }}/public/static/thinkform/arrow-link.png" width="16" height="16" alt="" style="display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;"></p>
+      </td>
+    </tr></table>
+  </td></tr>
+</table>
+
+<!-- BAUSTEIN: Artikel-Teaser kompakt (zweites Beispiel) -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td class="tf-gap" style="padding:0 0 40px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="tf-thumb" width="112" valign="middle" style="width:112px;padding:0 20px 0 0;">
+        <a href="https://thinkform.studio/insights/"><img src="https://listmonk.thinkform.studio/uploads/teaser-klein-2.jpg" width="112" height="112" alt="" style="display:block;width:112px;height:112px;border:0;border-radius:12px;object-fit:cover;"></a>
+      </td>
+      <td valign="middle" style="font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+        <p style="margin:0 0 6px 0;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#5f646d;">Insight · 6 Min.</p>
+        <p style="margin:0 0 6px 0;font-size:20px;font-weight:600;line-height:1.25;color:#2d3239;">KI im Produktalltag: Wo ein RAG-System wirklich hilft</p>
+        <p style="margin:0;font-size:15px;font-weight:600;line-height:1.5;"><a href="https://thinkform.studio/insights/" style="color:#c74200;text-decoration:underline;">Artikel lesen</a>&nbsp;<img src="{{ RootURL }}/public/static/thinkform/arrow-link.png" width="16" height="16" alt="" style="display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;"></p>
+      </td>
+    </tr></table>
+  </td></tr>
+</table>
+
+<!-- BAUSTEIN: Projektkapazität (dunkler Kasten) -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td class="tf-gap" style="padding:0 0 40px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="tf-pad" bgcolor="#262a30" style="background:#262a30;border-radius:20px;padding:32px;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+        <p style="margin:0 0 16px 0;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#9fa0a0;"><img src="{{ RootURL }}/public/static/thinkform/status-dot.png" width="8" height="8" alt="" style="display:inline-block;width:8px;height:8px;border:0;vertical-align:1px;">&nbsp;&nbsp;Freie Projektkapazitäten</p>
+        <p class="tf-headline" style="margin:0 0 16px 0;font-size:32px;font-weight:500;line-height:1.15;letter-spacing:-0.8px;color:#eceae7;">Ab Februar wieder Zeit für neue Projekte.</p>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px 0;"><tr>
+          <td style="border:1px solid #6f6043;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:500;line-height:1.4;color:#eceae7;white-space:nowrap;"><img src="{{ RootURL }}/public/static/thinkform/icon-calendar.png" width="16" height="16" alt="" style="display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;">&nbsp;&nbsp;Februar – April 2027</td>
+        </tr></table>
+        <p style="margin:0 0 16px 0;font-size:15px;line-height:1.5;color:#9fa0a0;">Für UX-Beratung, Produktdesign oder Frontend-Entwicklung – remote oder bei Ihnen vor Ort. Sprechen Sie mich gern frühzeitig an.</p>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="tf-btn"><tr>
+          <td align="center" bgcolor="#c8a15a" style="border-radius:999px;background:#c8a15a;">
+            <a href="https://thinkform.studio/kontakt" style="display:inline-block;padding:16px 32px;font-size:17px;font-weight:600;line-height:20px;color:#1c1e23;text-decoration:none;border-radius:999px;">Projekt anfragen&nbsp;&nbsp;&nbsp;<img src="{{ RootURL }}/public/static/thinkform/arrow-dark.png" width="20" height="20" alt="" style="display:inline-block;width:20px;height:20px;border:0;vertical-align:-4px;"></a>
+          </td>
+        </tr></table>
+      </td>
+    </tr></table>
+  </td></tr>
+</table>
+
+<!-- BAUSTEIN: Textblock mit Signatur -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td style="padding:0 0 8px 0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:20px;font-weight:600;line-height:1.25;color:#2d3239;">Ein Thema für die nächste Ausgabe?</td></tr>
+  <tr><td style="font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#5f646d;">
+    <p style="margin:0 0 26px 0;font-size:17px;line-height:1.55;color:#5f646d;">Wenn Sie etwas beschäftigt, das ich aufgreifen soll, antworten Sie einfach auf diese E-Mail. Ich lese jede Nachricht.</p>
+    <p style="margin:0;font-size:17px;line-height:1.55;color:#5f646d;">Oliver Kierepka</p>
+  </td></tr>
+</table>
+
+<!-- WEITERE BAUSTEINE (bei Bedarf) -->
+
+<!-- BAUSTEIN: Button orange -->
+<!--
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="tf-gap" style="padding:0 0 40px 0;">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="tf-btn"><tr>
+    <td align="center" bgcolor="#ff5500" style="border-radius:999px;background:#ff5500;">
+      <a href="https://thinkform.studio/" style="display:inline-block;padding:16px 32px;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">Button-Text&nbsp;&nbsp;&nbsp;<img src="{{ RootURL }}/public/static/thinkform/arrow-white.png" width="20" height="20" alt="" style="display:inline-block;width:20px;height:20px;border:0;vertical-align:-4px;"></a>
+    </td>
+  </tr></table>
+</td></tr></table>
+-->
+
+<!-- BAUSTEIN: Bild (volle Breite) -->
+<!--
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="tf-gap" style="padding:0 0 40px 0;">
+  <img src="https://listmonk.thinkform.studio/uploads/bild.jpg" width="544" alt="Bildbeschreibung" style="display:block;width:100%;max-width:544px;height:auto;border:0;border-radius:16px;">
+</td></tr></table>
+-->
+
+<!-- BAUSTEIN: Hinweis -->
+<!--
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="tf-gap" style="padding:0 0 40px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td bgcolor="#fdfcfa" style="background:#fdfcfa;border-radius:12px;padding:16px 20px;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#5f646d;">Hinweistext</td>
+  </tr></table>
+</td></tr></table>
+-->

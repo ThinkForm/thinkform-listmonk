@@ -1,0 +1,25 @@
+{{- /* Meldungsseiten (bestätigt, abgemeldet, Fehler …). Titel und Text kommen aus der Sprachdatei (thinkform/i18n/de.json). */ -}}
+{{ define "message" }}
+{{ template "header" .}}
+{{ $t := .Data.Title }}
+<section>
+	{{ if eq $t (L.T "public.subConfirmedTitle") }}{{ template "tf-icon" "sparkle" }}
+	{{ else if or (eq $t (L.T "public.unsubbedTitle")) (eq $t (L.T "public.noSubTitle")) (eq $t (L.T "public.dataRemovedTitle")) }}{{ template "tf-icon" "x" }}
+	{{ else if or (eq $t (L.T "public.subTitle")) (eq $t (L.T "public.dataSentTitle")) }}{{ template "tf-icon" "mail" }}
+	{{ end }}
+
+	<h1>{{ $t }}</h1>
+	<p>{{ .Data.Message }}</p>
+
+	<div class="tf-actions">
+		{{ if eq $t (L.T "public.subConfirmedTitle") }}
+			<a class="button" href="https://thinkform.studio/insights">Zu den Insights {{ template "tf-arrow" "white" }}</a>
+		{{ else if eq $t (L.T "public.unsubbedTitle") }}
+			<a class="button button-outline" href="https://thinkform.studio/insights">Wieder anmelden {{ template "tf-arrow" "ink" }}</a>
+		{{ else }}
+			<a href="https://thinkform.studio">Zur Website</a>
+		{{ end }}
+	</div>
+</section>
+{{ template "footer" .}}
+{{ end }}

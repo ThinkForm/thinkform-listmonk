@@ -1,0 +1,121 @@
+{{- /* <!doctype html> – muss in den ersten 256 Bytes stehen, sonst verschickt Listmonk System-Mails als Text (cmd/init.go, initNotifs). */ -}}
+{{- /*
+  ThinkForm-Layout für alle System-Mails von Listmonk (Opt-in, Passwort, Kampagnen-Status, Import, Datenexport, SMTP-Test).
+  Design: Figma „ThinkForm – Startseite Entwurf“, Seite „Newsletter“ (System Mail 946:19371, Bausteine 652:7621).
+
+  E-Mail-tauglich: Tabellen-Layout, Inline-Styles, bulletproof Buttons. Der <style>-Block ergänzt nur
+  die mobile Ansicht und gibt den eingebauten Listmonk-Vorlagen (h2, p, table, .button) das ThinkForm-Aussehen.
+  Schriften kommen von thinkform.studio (kein Google Fonts); ohne Webfont greift die Systemschrift.
+
+  Bausteine:
+    tf-start  (dict "Title" "…" "Preheader" "…" "Context" "…")   öffnet Dokument + Karte
+    tf-end    (dict "Reason" "…" "Unsub" "<url oder leer>")     schließt Karte + Footer
+    tf-icon   "mail" | "sparkle" | "x"                           Icon im Kreis
+    tf-button (dict "Href" "…" "Label" "…")                      orangefarbener Button
+    tf-note   "Text"                                             Hinweis-Kasten
+    header / footer                                              von den Listmonk-Vorlagen genutzt
+*/ -}}
+
+{{ define "tf-start" }}
+<!doctype html>
+<html lang="de">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<base target="_blank">
+<title>{{ .Title }}</title>
+<style>
+  @font-face { font-family: 'Figtree'; font-style: normal; font-weight: 300 900; src: url('https://thinkform.studio/fonts/figtree-variable.woff2') format('woff2'); }
+  @font-face { font-family: 'Jost'; font-style: normal; font-weight: 100 900; src: url('https://thinkform.studio/fonts/jost-variable.woff2') format('woff2'); }
+  body { margin: 0; padding: 0; background: #e9e3d9; }
+  .tf-sys h2 { margin: 0 0 16px; font-family: Figtree, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 32px; font-weight: 500; line-height: 1.15; letter-spacing: -0.8px; color: #22252b; }
+  .tf-sys p, .tf-sys li, .tf-sys td { font-family: Figtree, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.55; color: #555961; }
+  .tf-sys p { margin: 0 0 16px; }
+  .tf-sys strong { color: #22252b; font-weight: 600; }
+  .tf-sys a { color: #c74200; font-weight: 600; }
+  .tf-sys table { border-collapse: collapse; }
+  .tf-sys td { padding: 8px 12px 8px 0; border-bottom: 1px solid #dddbd7; vertical-align: top; }
+  .tf-sys a.button { display: inline-block; margin: 8px 0 16px; padding: 16px 32px; border-radius: 999px; background: #ff5500; color: #ffffff !important; font-size: 17px; font-weight: 600; line-height: 1.2; text-decoration: none; }
+  @media (max-width: 600px) {
+    .tf-outer { padding: 16px 12px 32px !important; }
+    .tf-card { padding: 24px !important; }
+    .tf-gap { padding-bottom: 32px !important; }
+    .tf-headline, .tf-sys h2 { font-size: 28px !important; }
+    .tf-btn { width: 100% !important; }
+    .tf-btn a { display: block !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#e9e3d9;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">{{ .Preheader }}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e9e3d9" style="background:#e9e3d9;">
+  <tr><td align="center" class="tf-outer" style="padding:56px 16px;">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;">
+      <tr><td bgcolor="#f8f6f2" class="tf-card" style="background:#f8f6f2;border-radius:24px;padding:48px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr><td class="tf-gap" style="padding:0 0 40px 0;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+              <td align="left" style="white-space:nowrap;font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;"><span style="color:#22252b;">THINK</span><span style="color:#ff5500;">FORM</span></td>
+              <td align="right" style="font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.35;color:#555961;">{{ .Context }}</td>
+            </tr></table>
+          </td></tr>
+          <tr><td class="tf-content">
+{{ end }}
+
+{{ define "tf-end" }}
+          </td></tr>
+        </table>
+      </td></tr>
+      <tr><td align="center" style="padding:32px 24px 0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+        <p style="margin:0 0 16px 0;font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;"><span style="color:#22252b;">THINK</span><span style="color:#ff5500;">FORM</span></p>
+        <p style="margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;">
+          <a href="https://thinkform.studio/impressum" style="color:#555961;text-decoration:underline;">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://thinkform.studio/datenschutz" style="color:#555961;text-decoration:underline;">Datenschutz</a>
+        </p>
+        {{ if .Reason }}<p style="margin:0 0 16px 0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;">{{ .Reason }}</p>{{ end }}
+        {{ if .Unsub }}<p style="margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;"><a href="{{ .Unsub }}" style="color:#22252b;text-decoration:underline;">Newsletter abbestellen</a></p>{{ end }}
+        <p style="margin:0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;">ThinkForm Studio · 75 E 3rd St, Ste 7 · Sheridan, WY 82801<br>© {{ Date "2006" }} ThinkForm LLC. Alle Rechte vorbehalten.</p>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
+{{ end }}
+
+{{ define "tf-icon" }}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+  <td class="tf-gap" style="padding:0 0 40px 0;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="64" height="64" align="center" valign="middle" bgcolor="#fff1e9" style="width:64px;height:64px;border-radius:32px;background:#fff1e9;"><img src="{{ RootURL }}/public/static/thinkform/icon-{{ . }}.png" width="28" height="28" alt="" style="display:block;width:28px;height:28px;border:0;"></td>
+    </tr></table>
+  </td>
+</tr></table>
+{{ end }}
+
+{{ define "tf-button" }}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="tf-btn"><tr>
+  <td align="center" bgcolor="#ff5500" style="border-radius:999px;background:#ff5500;">
+    <a href="{{ .Href }}" style="display:inline-block;padding:16px 32px;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">{{ .Label }}&nbsp;&nbsp;&nbsp;<img src="{{ RootURL }}/public/static/thinkform/arrow-white.png" width="20" height="20" alt="" style="display:inline-block;width:20px;height:20px;border:0;vertical-align:-4px;"></a>
+  </td>
+</tr></table>
+{{ end }}
+
+{{ define "tf-note" }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+  <td bgcolor="#fdfcfa" style="background:#fdfcfa;border-radius:12px;padding:16px 20px;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#555961;">{{ . }}</td>
+</tr></table>
+{{ end }}
+
+{{- /* Von den eingebauten Listmonk-Vorlagen genutzt (Passwort, Kampagnen-Status, Import, Datenexport, SMTP-Test). */ -}}
+{{ define "header" }}
+{{ template "tf-start" (dict "Title" "ThinkForm" "Preheader" "" "Context" "Newsletter-System") }}
+<div class="tf-sys">
+{{ end }}
+
+{{ define "footer" }}
+</div>
+{{ template "tf-end" (dict "Reason" "Automatische Nachricht aus dem Newsletter-System von ThinkForm." "Unsub" "") }}
+{{ end }}

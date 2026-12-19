@@ -1,0 +1,20 @@
+{{- /* Double-Opt-in-Mail. Design: Figma 653:7780 (Desktop) / 653:7809 (Mobile). Daten: .Subscriber, .Lists, .OptinURL, .UnsubURL */ -}}
+{{ define "subscriber-optin" }}
+{{ template "tf-start" (dict "Title" "Bitte bestätigen Sie Ihre Anmeldung" "Preheader" "Nur noch ein Klick, dann sind Sie beim ThinkForm-Newsletter dabei." "Context" "Newsletter-Anmeldung") }}
+{{ template "tf-icon" "mail" }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td style="padding:0 0 16px 0;">
+    <h1 class="tf-headline" style="margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:32px;font-weight:500;line-height:1.15;letter-spacing:-0.8px;color:#2d3239;">Bitte bestätigen Sie Ihre Anmeldung.</h1>
+  </td></tr>
+  <tr><td class="tf-gap" style="padding:0 0 40px 0;">
+    <p style="margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#5f646d;">Danke für Ihr Interesse an meinem Newsletter. Nur noch ein Klick, dann sind Sie dabei.</p>
+  </td></tr>
+  <tr><td class="tf-gap" style="padding:0 0 40px 0;">
+    {{ template "tf-button" (dict "Href" .OptinURL "Label" "Anmeldung bestätigen") }}
+  </td></tr>
+  <tr><td>
+    {{ template "tf-note" "Falls Sie sich nicht angemeldet haben, ignorieren Sie diese E-Mail einfach. Ohne Bestätigung erhalten Sie keine weiteren Nachrichten." }}
+  </td></tr>
+</table>
+{{ template "tf-end" (dict "Reason" "Sie erhalten diese E-Mail, weil diese Adresse auf thinkform.studio für den Newsletter eingetragen wurde." "Unsub" "") }}
+{{ end }}

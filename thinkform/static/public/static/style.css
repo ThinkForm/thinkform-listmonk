@@ -1,0 +1,388 @@
+/*
+  ThinkForm – Stylesheet für die öffentlichen Listmonk-Seiten (Opt-in, Abmelden, Einstellungen,
+  Anmeldeformular, Archiv, Meldungen, Admin-Login). Ersetzt das eingebaute style.css.
+  Farben und Schriften wie die Website (src/v2/styles/v2.css, Kontext „paper“) und die Mails (Figma 652:7620).
+*/
+
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('thinkform/fonts/figtree-variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('thinkform/fonts/jost-variable.woff2') format('woff2');
+}
+
+:root {
+  --sand: #e9e3d9;
+  --paper: #f8f6f2;
+  --surface: #fdfcfa;
+  --ink: #262a30;
+  --text: #2d3239;
+  --muted: #5f646d;
+  --footer-text: #555961;
+  --line: #262a301f;
+  --line-strong: #262a3040;
+  --link: #c74200;
+  --link-hover: #a73700;
+  --accent: #ff5500;
+  --accent-hover: #e84d00;
+  --accent-pressed: #cc4400;
+  --accent-tint: #fff1e9;
+  --error: #d92d20;
+  --font: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-logo: 'Jost', 'Figtree', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+}
+
+body {
+  background: var(--sand);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent-tint); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+a:hover { color: var(--link-hover); }
+
+p { margin: 0 0 16px; color: var(--muted); }
+
+h1, h2 {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: clamp(1.625rem, 1.35rem + 1.1vw, 2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Layout: Karte auf Sand, wie in den Mails */
+.container {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.wrap {
+  margin-top: 56px;
+  padding: 48px;
+  border-radius: 24px;
+  background: var(--paper);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 40px;
+}
+.tf-logo,
+.tf-logo:hover {
+  font-family: var(--font-logo);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  color: var(--text);
+}
+.tf-logo span + span { color: var(--accent); }
+.tf-context {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+section + section,
+.section + form { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+.section { margin: 0; }
+
+.tf-intro { margin-bottom: 32px; }
+.tf-intro p:last-child { margin-bottom: 0; }
+
+.tf-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 0 40px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+}
+.tf-icon img { display: block; width: 28px; height: 28px; }
+
+/* Buttons wie auf der Website (Pill, 52 px) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.button:hover { background: var(--accent-hover); color: #ffffff; }
+.button:active { background: var(--accent-pressed); }
+.button img { width: 20px; height: 20px; }
+.button.button-outline,
+input.button.button-outline {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+.button.button-outline:hover { background: #262a300f; color: var(--text); }
+
+.tf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin: 32px 0 0;
+}
+
+/* Formulare */
+label {
+  display: inline-block;
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+  border-color: var(--text);
+}
+input::placeholder { color: #8f949b; }
+input[disabled] { opacity: 0.5; }
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  margin: 0 10px 0 0;
+  vertical-align: -4px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.form p,
+.manage-form p,
+.unsub-form p { margin: 0 0 20px; }
+
+.tf-field { margin: 0 0 20px; }
+.tf-hint { font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+.tf-hint a { font-weight: 600; }
+
+.form .nonce { display: none; }
+.form .captcha { margin: 24px 0; }
+
+.lists {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.lists li {
+  margin: 0 0 12px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.lists li label { margin: 0; }
+.lists .description {
+  margin: 4px 0 0 30px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.row {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.row label { margin: 0; }
+.row strong { font-weight: 600; color: var(--text); }
+
+.error,
+p.error {
+  color: var(--error);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.center { text-align: center; }
+.right { text-align: right; }
+.small { font-size: 0.9375rem; }
+
+/* Archiv */
+.archive {
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+.archive li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.archive li:first-child { border-top: 1px solid var(--line); }
+.archive a {
+  display: block;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.archive a:hover { color: var(--link); text-decoration: underline; }
+.archive .date {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.feed { display: inline-block; margin-right: 8px; vertical-align: -2px; }
+
+.pagination { margin-top: 24px; text-align: center; }
+.pg-page {
+  display: inline-block;
+  padding: 0 10px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.pg-page.pg-selected { color: var(--text); font-weight: 700; text-decoration: underline; }
+
+/* Startseite (Admin-Login) */
+.home-options { margin-top: 24px; }
+.home-options a { margin: 0 8px; }
+
+/* Admin-Login */
+.login .submit { margin-top: 24px; }
+.login button { width: 100%; }
+.login button img { max-width: 24px; margin-right: 10px; }
+.login input[name=totp_code] {
+  font-size: 2em;
+  letter-spacing: 5px;
+  text-align: center;
+}
+
+/* Footer wie in den Mails */
+footer.container {
+  padding: 32px 24px 56px;
+  text-align: center;
+  color: var(--footer-text);
+}
+.tf-footer-logo { margin: 0 0 16px; }
+.tf-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 0 0 16px;
+}
+.tf-footer-links a {
+  color: var(--footer-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.tf-footer-links a:hover { color: var(--text); }
+.tf-footer-meta {
+  margin: 0;
+  color: var(--footer-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+@media (max-width: 680px) {
+  .wrap {
+    margin: 16px 12px 0;
+    width: auto;
+    padding: 24px;
+  }
+  .tf-icon { margin-bottom: 32px; }
+  .header { margin-bottom: 32px; }
+  .button { width: 100%; }
+  .tf-actions { flex-direction: column; align-items: stretch; text-align: center; }
+  footer.container { padding: 32px 20px 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

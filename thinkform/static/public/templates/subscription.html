@@ -1,0 +1,116 @@
+{{- /* Abmelden und Einstellungen (Link „Newsletter abbestellen“ in jeder Mail). */ -}}
+{{ define "subscription" }}
+{{ template "header" .}}
+<section class="section">
+	{{ if not .Data.ShowManage }}
+		{{ template "tf-icon" "x" }}
+		<div class="tf-intro">
+			<h1>Newsletter abbestellen</h1>
+			<p>Sie möchten den ThinkForm-Newsletter nicht mehr erhalten? Dann bestätigen Sie die Abmeldung hier.</p>
+		</div>
+		<form method="post" class="unsub-form">
+			{{ if .Data.AllowBlocklist }}
+				<p>
+					<input id="privacy-blocklist" type="checkbox" name="blocklist" value="true">
+					<label for="privacy-blocklist">Auch keine anderen E-Mails von ThinkForm mehr erhalten</label>
+				</p>
+			{{ end }}
+			<div class="tf-actions">
+				<button type="submit" class="button" id="btn-unsub">Abmelden</button>
+				{{ if .Data.AllowPreferences }}<a href="?manage=true">Einstellungen verwalten</a>{{ end }}
+			</div>
+		</form>
+	{{ else }}
+		<form method="post" class="manage-form">
+			<input type="hidden" name="manage" value="true">
+			<div class="tf-intro">
+				<h1>Ihre Einstellungen</h1>
+				<p>Hier ändern Sie Ihren Namen und wählen, welche Newsletter Sie erhalten.</p>
+			</div>
+
+			<div class="tf-field">
+				<label for="name">Name</label>
+				<input id="name" type="text" name="name" value="{{ .Data.Subscriber.Name }}" maxlength="256" required>
+			</div>
+
+			{{ if .Data.Subscriptions }}
+				<h3>Ihre Newsletter</h3>
+				<p class="tf-hint">Entfernen Sie das Häkchen, um einen Newsletter abzubestellen.</p>
+				<ul class="lists">
+					{{ range $i, $l := .Data.Subscriptions }}
+						{{ if ne $l.SubscriptionStatus.Value "unsubscribed" }}
+							<li>
+								<input id="l-{{ $l.UUID }}" type="checkbox" name="l" value="{{ $l.UUID }}" checked>
+								<label for="l-{{ $l.UUID }}">{{ $l.Name }}</label>
+							</li>
+						{{ end }}
+					{{ end }}
+				</ul>
+			{{ end }}
+
+			{{ if .Data.AllowBlocklist }}
+				<p>
+					<input id="privacy-blocklist" type="checkbox" name="blocklist" value="true" onchange="unsubAll(event)">
+					<label for="privacy-blocklist">Von allen Newslettern abmelden</label>
+				</p>
+			{{ end }}
+
+			<div class="tf-actions">
+				<button type="submit" class="button" id="btn-unsub">Speichern</button>
+			</div>
+		</form>
+	{{ end }}
+</section>
+
+{{ if or .Data.AllowExport .Data.AllowWipe }}
+<form id="data-form" class="data-form" method="post" action="" onsubmit="return handleData()">
+	<section>
+		<h3>Ihre Daten</h3>
+		<p class="tf-hint">Sie können jederzeit Auskunft über Ihre gespeicherten Daten verlangen oder alles löschen lassen.</p>
+		{{ if .Data.AllowExport }}
+		<div class="row">
+			<input id="privacy-export" type="radio" name="data-action" value="export" required>
+			<label for="privacy-export"><strong>Daten anfordern</strong></label><br>
+			Ich schicke Ihnen eine Kopie Ihrer gespeicherten Daten per E-Mail.
+		</div>
+		{{ end }}
+		{{ if .Data.AllowWipe }}
+		<div class="row">
+			<input id="privacy-wipe" type="radio" name="data-action" value="wipe" required>
+			<label for="privacy-wipe"><strong>Alle Daten löschen</strong></label><br>
+			Ihre Anmeldung und alle zugehörigen Daten werden dauerhaft gelöscht.
+		</div>
+		{{ end }}
+		<div class="tf-actions">
+			<input type="submit" value="Weiter" class="button button-outline">
+		</div>
+	</section>
+</form>
+<script>
+	function handleData() {
+		var a = document.querySelector('input[name="data-action"]:checked').value,
+			f = document.querySelector("#data-form");
+		if (a == "export") {
+			f.action = "/subscription/export/{{ .Data.SubUUID }}";
+			return true;
+		} else if (confirm("Möchten Sie wirklich alle Daten dauerhaft löschen?")) {
+			f.action = "/subscription/wipe/{{ .Data.SubUUID }}";
+			return true;
+		}
+		return false;
+	}
+
+	function unsubAll(e) {
+		var name = document.querySelector("input[name=name]");
+		if (name) {
+			if (e.target.checked) { name.disabled = "disabled"; } else { name.removeAttribute("disabled"); }
+		}
+		document.querySelectorAll('input[type=checkbox][name=l]').forEach(function(l) {
+			if (e.target.checked) { l.disabled = "disabled"; } else { l.removeAttribute("disabled"); }
+		});
+	}
+</script>
+{{ end }}
+
+{{ template "footer" .}}
+{{ end }}

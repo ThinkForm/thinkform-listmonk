@@ -1,0 +1,33 @@
+{{- /* Öffentliches Newsletter-Archiv (/archive). */ -}}
+{{ define "archive" }}
+{{ template "header" .}}
+<section>
+	<div class="tf-intro">
+		<h1>Frühere Ausgaben</h1>
+		<p>Alle bisherigen Ausgaben des ThinkForm-Newsletters zum Nachlesen.</p>
+	</div>
+
+	{{ if .Data.Campaigns }}
+		<ul class="archive">
+			{{ range $c := .Data.Campaigns }}
+				<li>
+					<a href="{{ $c.URL }}">{{ $c.Subject }}</a>
+					<span class="date">{{ if $c.SendAt.Valid }}{{ $c.SendAt.Time.Format "02.01.2006" }}{{ else }}{{ $c.CreatedAt.Time.Format "02.01.2006" }}{{ end }}</span>
+				</li>
+			{{ end }}
+		</ul>
+	{{ else }}
+		<p>Noch keine Ausgaben.</p>
+	{{ end }}
+
+	{{ if gt .Data.TotalPages 1 }}
+		<div class="pagination">{{ .Data.Pagination }}</div>
+	{{ end }}
+
+	<div class="tf-actions">
+		<a class="button" href="https://thinkform.studio/insights">Newsletter abonnieren {{ template "tf-arrow" "white" }}</a>
+		<a href="{{ .RootURL }}/archive.xml"><img src="{{ .RootURL }}/public/static/rss.svg" alt="" class="feed" width="16" height="16">RSS-Feed</a>
+	</div>
+</section>
+{{ template "footer" .}}
+{{ end }}

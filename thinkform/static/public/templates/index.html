@@ -1,0 +1,51 @@
+{{- /* ThinkForm-Layout für alle öffentlichen Listmonk-Seiten. Stile: /public/static/style.css (überschrieben). */ -}}
+{{ define "header" }}
+<!doctype html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ .Data.Title }} · ThinkForm</title>
+	<meta name="description" content="{{ .Data.Description }}">
+	<meta name="color-scheme" content="light">
+	{{ if .EnablePublicArchive }}
+		<link rel="alternate" type="application/rss+xml" title="Newsletter-Archiv · ThinkForm" href="{{ .RootURL }}/archive.xml">
+	{{ end }}
+	<link rel="preload" href="/public/static/thinkform/fonts/figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
+	<link href="/public/static/style.css?v={{ .AssetVersion }}" rel="stylesheet" type="text/css">
+	<link href="/public/custom.css?v={{ .AssetVersion }}" rel="stylesheet" type="text/css">
+	<script src="/public/custom.js?v={{ .AssetVersion }}" async defer></script>
+	{{ if ne .FaviconURL "" }}
+		<link rel="icon" href="{{ .FaviconURL }}">
+	{{ else }}
+		<link rel="icon" href="/public/static/thinkform/favicon.svg" type="image/svg+xml">
+		<link rel="icon" href="/public/static/thinkform/favicon.png" type="image/png">
+	{{ end }}
+</head>
+<body>
+	<main class="container wrap">
+		<header class="header">
+			<a class="tf-logo" href="https://thinkform.studio" aria-label="ThinkForm – zur Website"><span>THINK</span><span>FORM</span></a>
+			<span class="tf-context">Newsletter</span>
+		</header>
+{{ end }}
+
+{{ define "footer" }}
+	</main>
+
+	<footer class="container">
+		<p class="tf-footer-logo"><a class="tf-logo" href="https://thinkform.studio" aria-label="ThinkForm – zur Website"><span>THINK</span><span>FORM</span></a></p>
+		<nav class="tf-footer-links" aria-label="Rechtliches">
+			<a href="https://thinkform.studio">Website</a>
+			<a href="https://thinkform.studio/impressum">Impressum</a>
+			<a href="https://thinkform.studio/datenschutz">Datenschutz</a>
+		</nav>
+		<p class="tf-footer-meta">ThinkForm Studio · 75 E 3rd St, Ste 7 · Sheridan, WY 82801<br>© {{ Date "2006" }} ThinkForm LLC. Alle Rechte vorbehalten.</p>
+	</footer>
+</body>
+</html>
+{{ end }}
+
+{{- /* Icon im Kreis: "mail" | "sparkle" | "x" */ -}}
+{{ define "tf-icon" }}<div class="tf-icon" aria-hidden="true"><img src="/public/static/thinkform/icon-{{ . }}.png" alt="" width="28" height="28"></div>{{ end }}
+{{ define "tf-arrow" }}<img src="/public/static/thinkform/arrow-{{ . }}.png" alt="" width="20" height="20">{{ end }}

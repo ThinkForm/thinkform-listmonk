@@ -1,0 +1,20 @@
+{{- /* Seite hinter dem Bestätigungslink der Opt-in-Mail. */ -}}
+{{ define "optin" }}
+{{ template "header" .}}
+<section>
+	{{ template "tf-icon" "mail" }}
+	<div class="tf-intro">
+		<h1>Anmeldung bestätigen</h1>
+		<p>Bitte bestätigen Sie, dass Sie den ThinkForm-Newsletter erhalten möchten. Etwa einmal im Monat: Einblicke zu KI, UX, Software- und Produktentwicklung.</p>
+	</div>
+
+	<form method="post" class="optin-form">
+		{{ range $i, $l := .Data.Lists }}
+			<input type="hidden" name="l" value="{{ $l.UUID }}">
+		{{ end }}
+		<input type="hidden" name="confirm" value="true">
+		<button type="submit" class="button" id="btn-unsub">Anmeldung bestätigen {{ template "tf-arrow" "white" }}</button>
+	</form>
+</section>
+{{ template "footer" .}}
+{{ end }}
