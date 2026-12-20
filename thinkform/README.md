@@ -16,6 +16,7 @@ Design: Figma „ThinkForm – Startseite Entwurf“, Seite „Newsletter“ (Kn
 | `templates/bausteine.html` | Bausteine für den Kampagneninhalt (Intro, Artikel-Teaser groß/kompakt, Trenner, Projektkapazität, Textblock, Button, Bild, Hinweis) | In die Kampagne (Format „HTML“) kopieren |
 | `templates/tx-anmeldung-bestaetigt.tpl` | Willkommensmail nach Bestätigung | Admin → Vorlagen → Neu, Typ „Transaktional“; Versand per `POST /api/tx` (z. B. n8n) |
 | `templates/tx-abmeldung-bestaetigt.tpl` | Bestätigung der Abmeldung | wie oben |
+| `templates/tx-allgemein.tpl` | Allgemeine Transaktionsmail (ersetzt die Listmonk-Standardvorlage); Inhalte per `data`: `titel`, `text`, `icon`, `details`, `button_text`/`button_url`, `hinweis`, `grund`, `abmelden` (Beispiel im Kopf der Datei) | wie oben |
 
 ## System-Vorlagen deployen
 
