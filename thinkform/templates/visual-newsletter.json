@@ -1,0 +1,1136 @@
+{
+  "root": {
+    "type": "EmailLayout",
+    "data": {
+      "backdropColor": "#e9e3d9",
+      "canvasColor": "#f8f6f2",
+      "textColor": "#5f646d",
+      "borderRadius": 24,
+      "fontFamily": "MODERN_SANS",
+      "outlook": true,
+      "childrenIds": [
+        "block-tf-01-kopf",
+        "block-tf-02-intro-headline",
+        "block-tf-03-intro-text",
+        "block-tf-04-teaser-bild",
+        "block-tf-05-teaser-eyebrow",
+        "block-tf-06-teaser-titel",
+        "block-tf-07-teaser-text",
+        "block-tf-08-teaser-link",
+        "block-tf-09-trenner",
+        "block-tf-14-kompakt1",
+        "block-tf-19-kompakt2",
+        "block-tf-20-trenner-2",
+        "block-tf-21-case-study-bild",
+        "block-tf-22-case-study-meta",
+        "block-tf-23-case-study-titel",
+        "block-tf-24-case-study-text",
+        "block-tf-25-case-study-link",
+        "block-tf-26-logo-leiste",
+        "block-tf-33-kapazitaet",
+        "block-tf-40-angebot-orange",
+        "block-tf-47-angebot-gold",
+        "block-tf-48-textblock-titel",
+        "block-tf-49-textblock-text",
+        "block-tf-50-textblock-signatur",
+        "block-tf-51-button-orange",
+        "block-tf-54-hinweis",
+        "block-tf-55-footer"
+      ]
+    }
+  },
+  "block-tf-01-kopf": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 40,
+          "bottom": 32,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "contents": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td align=\"left\" style=\"white-space:nowrap;font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;\"><span style=\"color:#2d3239;\">THINK</span><span style=\"color:#ff5500;\">FORM</span></td><td align=\"right\" style=\"font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.35;color:#5f646d;\">Newsletter · {{ index (list \"Januar\" \"Februar\" \"März\" \"April\" \"Mai\" \"Juni\" \"Juli\" \"August\" \"September\" \"Oktober\" \"November\" \"Dezember\") (sub (atoi (Date \"1\")) 1) }} {{ Date \"2006\" }}</td></tr></table>"
+      }
+    }
+  },
+  "block-tf-02-intro-headline": {
+    "type": "Heading",
+    "data": {
+      "style": {
+        "color": "#2d3239",
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "text": "Impulse für die digitale Zukunft.",
+        "level": "h1"
+      }
+    }
+  },
+  "block-tf-03-intro-text": {
+    "type": "Text",
+    "data": {
+      "style": {
+        "color": "#5f646d",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 40,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "markdown": false,
+        "text": "Hallo, schön, dass Sie dabei sind. In dieser Ausgabe geht es um Barrierefreiheit, skalierbare Design Systems und darum, wo KI im Produktalltag wirklich hilft."
+      }
+    }
+  },
+  "block-tf-04-teaser-bild": {
+    "type": "Image",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 40,
+          "right": 40
+        },
+        "textAlign": "left"
+      },
+      "props": {
+        "url": "https://listmonk-media.thinkform.studio/beispiel-teaser-gross.jpg",
+        "alt": "Beschreibung des Bildes",
+        "linkHref": "https://thinkform.studio/insights/",
+        "contentAlignment": "middle"
+      }
+    }
+  },
+  "block-tf-05-teaser-eyebrow": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 8,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#5f646d;\">Insight · 5 Min. Lesezeit</p>"
+      }
+    }
+  },
+  "block-tf-06-teaser-titel": {
+    "type": "Heading",
+    "data": {
+      "style": {
+        "color": "#2d3239",
+        "fontWeight": "bold",
+        "padding": {
+          "top": 0,
+          "bottom": 8,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "text": "Barrierefreiheit wird Pflicht: Was das BFSG für Ihre Website bedeutet",
+        "level": "h3"
+      }
+    }
+  },
+  "block-tf-07-teaser-text": {
+    "type": "Text",
+    "data": {
+      "style": {
+        "color": "#5f646d",
+        "fontSize": 15,
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 8,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "markdown": false,
+        "text": "Seit Juni 2025 gelten neue Anforderungen. Ich zeige, welche Seiten betroffen sind und wo Sie anfangen sollten."
+      }
+    }
+  },
+  "block-tf-08-teaser-link": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 24,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/insights/\" style=\"color:#c74200;text-decoration:underline;\">Artikel lesen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
+      }
+    }
+  },
+  "block-tf-09-trenner": {
+    "type": "Divider",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 8,
+          "bottom": 32,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "lineColor": "#dddbd7",
+        "lineHeight": 1
+      }
+    }
+  },
+  "block-tf-10-kompakt1-bild": {
+    "type": "Image",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "textAlign": "left"
+      },
+      "props": {
+        "url": "https://listmonk-media.thinkform.studio/beispiel-teaser-klein-1.jpg",
+        "alt": "Beschreibung des Bildes",
+        "linkHref": "https://thinkform.studio/insights/",
+        "contentAlignment": "middle",
+        "width": 112,
+        "height": 112
+      }
+    }
+  },
+  "block-tf-11-kompakt1-eyebrow": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 6,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#5f646d;\">Insight · 4 Min.</p>"
+      }
+    }
+  },
+  "block-tf-12-kompakt1-titel": {
+    "type": "Heading",
+    "data": {
+      "style": {
+        "color": "#2d3239",
+        "fontWeight": "bold",
+        "padding": {
+          "top": 0,
+          "bottom": 6,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "text": "Design Systems skalieren: drei Lektionen aus der Praxis",
+        "level": "h3"
+      }
+    }
+  },
+  "block-tf-13-kompakt1-link": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/insights/\" style=\"color:#c74200;text-decoration:underline;\">Artikel lesen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
+      }
+    }
+  },
+  "block-tf-14-kompakt1": {
+    "type": "ColumnsContainer",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 32,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "columnsCount": 2,
+        "columnsGap": 20,
+        "contentAlignment": "middle",
+        "fixedWidths": [
+          112,
+          null,
+          null
+        ],
+        "columns": [
+          {
+            "childrenIds": [
+              "block-tf-10-kompakt1-bild"
+            ]
+          },
+          {
+            "childrenIds": [
+              "block-tf-11-kompakt1-eyebrow",
+              "block-tf-12-kompakt1-titel",
+              "block-tf-13-kompakt1-link"
+            ]
+          },
+          {
+            "childrenIds": []
+          }
+        ]
+      }
+    }
+  },
+  "block-tf-15-kompakt2-bild": {
+    "type": "Image",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "textAlign": "left"
+      },
+      "props": {
+        "url": "https://listmonk-media.thinkform.studio/beispiel-teaser-klein-2.jpg",
+        "alt": "Beschreibung des Bildes",
+        "linkHref": "https://thinkform.studio/insights/",
+        "contentAlignment": "middle",
+        "width": 112,
+        "height": 112
+      }
+    }
+  },
+  "block-tf-16-kompakt2-eyebrow": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 6,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#5f646d;\">Insight · 6 Min.</p>"
+      }
+    }
+  },
+  "block-tf-17-kompakt2-titel": {
+    "type": "Heading",
+    "data": {
+      "style": {
+        "color": "#2d3239",
+        "fontWeight": "bold",
+        "padding": {
+          "top": 0,
+          "bottom": 6,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "text": "KI im Produktalltag: Wo ein RAG-System wirklich hilft",
+        "level": "h3"
+      }
+    }
+  },
+  "block-tf-18-kompakt2-link": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/insights/\" style=\"color:#c74200;text-decoration:underline;\">Artikel lesen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
+      }
+    }
+  },
+  "block-tf-19-kompakt2": {
+    "type": "ColumnsContainer",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 32,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "columnsCount": 2,
+        "columnsGap": 20,
+        "contentAlignment": "middle",
+        "fixedWidths": [
+          112,
+          null,
+          null
+        ],
+        "columns": [
+          {
+            "childrenIds": [
+              "block-tf-15-kompakt2-bild"
+            ]
+          },
+          {
+            "childrenIds": [
+              "block-tf-16-kompakt2-eyebrow",
+              "block-tf-17-kompakt2-titel",
+              "block-tf-18-kompakt2-link"
+            ]
+          },
+          {
+            "childrenIds": []
+          }
+        ]
+      }
+    }
+  },
+  "block-tf-20-trenner-2": {
+    "type": "Divider",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 32,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "lineColor": "#dddbd7",
+        "lineHeight": 1
+      }
+    }
+  },
+  "block-tf-21-case-study-bild": {
+    "type": "Image",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 40,
+          "right": 40
+        },
+        "textAlign": "left"
+      },
+      "props": {
+        "url": "https://listmonk-media.thinkform.studio/beispiel-case-study.jpg",
+        "alt": "Beschreibung des Bildes",
+        "linkHref": "https://thinkform.studio/case-studies/",
+        "contentAlignment": "middle"
+      }
+    }
+  },
+  "block-tf-22-case-study-meta": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 6,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#c74200;\">Case Study · Branche</p>"
+      }
+    }
+  },
+  "block-tf-23-case-study-titel": {
+    "type": "Heading",
+    "data": {
+      "style": {
+        "color": "#2d3239",
+        "fontWeight": "bold",
+        "padding": {
+          "top": 0,
+          "bottom": 6,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "text": "Titel der Case Study",
+        "level": "h3"
+      }
+    }
+  },
+  "block-tf-24-case-study-text": {
+    "type": "Text",
+    "data": {
+      "style": {
+        "color": "#5f646d",
+        "fontSize": 15,
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 6,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "markdown": false,
+        "text": "Kurzbeschreibung in einem Satz."
+      }
+    }
+  },
+  "block-tf-25-case-study-link": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 40,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/case-studies/\" style=\"color:#c74200;text-decoration:underline;\">Case Study ansehen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
+      }
+    }
+  },
+  "block-tf-26-logo-leiste": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 40,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0 0 16px 0;text-align:center;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#5f646d;\">Marken, für die ich gearbeitet habe</p><div style=\"text-align:center;font-size:0;line-height:0;\"><div style=\"display:inline-block;width:100%;max-width:260px;vertical-align:middle;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"table-layout:fixed;\"><tr><td width=\"50%\" align=\"center\" valign=\"middle\" style=\"height:48px;padding:0 4px;\"><img src=\"https://listmonk-media.thinkform.studio/logo-mercedes.png\" width=\"100\" alt=\"Mercedes-Benz\" style=\"display:block;margin:0 auto;width:100%;max-width:100px;height:auto;border:0;\"></td><td width=\"50%\" align=\"center\" valign=\"middle\" style=\"height:48px;padding:0 4px;\"><img src=\"https://listmonk-media.thinkform.studio/logo-rewe.png\" width=\"100\" alt=\"REWE digital\" style=\"display:block;margin:0 auto;width:100%;max-width:100px;height:auto;border:0;\"></td></tr></table></div><div style=\"display:inline-block;width:100%;max-width:260px;vertical-align:middle;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"table-layout:fixed;\"><tr><td width=\"50%\" align=\"center\" valign=\"middle\" style=\"height:48px;padding:0 4px;\"><img src=\"https://listmonk-media.thinkform.studio/logo-stadtkoeln.png\" width=\"100\" alt=\"Stadt Köln\" style=\"display:block;margin:0 auto;width:100%;max-width:100px;height:auto;border:0;\"></td><td width=\"50%\" align=\"center\" valign=\"middle\" style=\"height:48px;padding:0 4px;\"><img src=\"https://listmonk-media.thinkform.studio/logo-rhenag.png\" width=\"96\" alt=\"rhenag\" style=\"display:block;margin:0 auto;width:100%;max-width:96px;height:auto;border:0;\"></td></tr></table></div></div>"
+      }
+    }
+  },
+  "block-tf-27-kapazitaet-eyebrow": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#9fa0a0;\"><img src=\"https://listmonk-media.thinkform.studio/status-dot.png\" width=\"8\" height=\"8\" alt=\"\" style=\"display:inline-block;width:8px;height:8px;border:0;vertical-align:1px;\">&nbsp;&nbsp;Freie Projektkapazitäten</p>"
+      }
+    }
+  },
+  "block-tf-28-kapazitaet-headline": {
+    "type": "Heading",
+    "data": {
+      "style": {
+        "color": "#eceae7",
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "text": "Ab Februar wieder Zeit für neue Projekte.",
+        "level": "h1"
+      }
+    }
+  },
+  "block-tf-29-kapazitaet-zeitraum": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "contents": "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"border:1px solid #6f6043;border-radius:999px;padding:8px 14px;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:500;line-height:1.4;color:#eceae7;white-space:nowrap;\"><img src=\"https://listmonk-media.thinkform.studio/icon-calendar.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\">&nbsp;&nbsp;Februar – April 2027</td></tr></table>"
+      }
+    }
+  },
+  "block-tf-30-kapazitaet-text": {
+    "type": "Text",
+    "data": {
+      "style": {
+        "color": "#9fa0a0",
+        "fontSize": 15,
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "markdown": false,
+        "text": "Für UX-Beratung, Produktdesign oder Frontend-Entwicklung – remote oder bei Ihnen vor Ort. Sprechen Sie mich gern frühzeitig an."
+      }
+    }
+  },
+  "block-tf-31-kapazitaet-button": {
+    "type": "Button",
+    "data": {
+      "style": {
+        "fontSize": 17,
+        "fontWeight": "bold",
+        "textAlign": "left",
+        "padding": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "text": "Projekt anfragen →",
+        "url": "https://thinkform.studio/kontakt",
+        "buttonStyle": "pill",
+        "size": "large",
+        "buttonBackgroundColor": "#c8a15a",
+        "buttonTextColor": "#1c1e23",
+        "fullWidth": false
+      }
+    }
+  },
+  "block-tf-32-kapazitaet-kasten": {
+    "type": "Container",
+    "data": {
+      "style": {
+        "backgroundColor": "#262a30",
+        "borderRadius": 20,
+        "padding": {
+          "top": 32,
+          "bottom": 32,
+          "left": 32,
+          "right": 32
+        }
+      },
+      "props": {
+        "childrenIds": [
+          "block-tf-27-kapazitaet-eyebrow",
+          "block-tf-28-kapazitaet-headline",
+          "block-tf-29-kapazitaet-zeitraum",
+          "block-tf-30-kapazitaet-text",
+          "block-tf-31-kapazitaet-button"
+        ]
+      }
+    }
+  },
+  "block-tf-33-kapazitaet": {
+    "type": "Container",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 40,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "childrenIds": [
+          "block-tf-32-kapazitaet-kasten"
+        ]
+      }
+    }
+  },
+  "block-tf-34-angebot-orange-bild": {
+    "type": "Image",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        },
+        "textAlign": "left"
+      },
+      "props": {
+        "url": "https://listmonk-media.thinkform.studio/beispiel-angebot-orange.jpg",
+        "alt": "Beschreibung des Bildes",
+        "linkHref": "https://thinkform.studio/kontakt",
+        "contentAlignment": "middle"
+      }
+    }
+  },
+  "block-tf-35-angebot-orange-eyebrow": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#1c1e23;\"><img src=\"https://listmonk-media.thinkform.studio/status-dot-dark.png\" width=\"8\" height=\"8\" alt=\"\" style=\"display:inline-block;width:8px;height:8px;border:0;vertical-align:1px;\">&nbsp;&nbsp;Angebot</p>"
+      }
+    }
+  },
+  "block-tf-36-angebot-orange-headline": {
+    "type": "Heading",
+    "data": {
+      "style": {
+        "color": "#1c1e23",
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "text": "Headline des Angebots",
+        "level": "h1"
+      }
+    }
+  },
+  "block-tf-37-angebot-orange-text": {
+    "type": "Text",
+    "data": {
+      "style": {
+        "color": "#2d2016",
+        "fontSize": 15,
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "markdown": false,
+        "text": "Kurzer Teaser-Text."
+      }
+    }
+  },
+  "block-tf-38-angebot-orange-button": {
+    "type": "Button",
+    "data": {
+      "style": {
+        "fontSize": 17,
+        "fontWeight": "bold",
+        "textAlign": "left",
+        "padding": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "text": "Projekt anfragen →",
+        "url": "https://thinkform.studio/kontakt",
+        "buttonStyle": "pill",
+        "size": "large",
+        "buttonBackgroundColor": "#262a30",
+        "buttonTextColor": "#fdfcfa",
+        "fullWidth": false
+      }
+    }
+  },
+  "block-tf-39-angebot-orange-kasten": {
+    "type": "Container",
+    "data": {
+      "style": {
+        "backgroundColor": "#ff5500",
+        "borderRadius": 16,
+        "padding": {
+          "top": 32,
+          "bottom": 32,
+          "left": 32,
+          "right": 32
+        }
+      },
+      "props": {
+        "childrenIds": [
+          "block-tf-34-angebot-orange-bild",
+          "block-tf-35-angebot-orange-eyebrow",
+          "block-tf-36-angebot-orange-headline",
+          "block-tf-37-angebot-orange-text",
+          "block-tf-38-angebot-orange-button"
+        ]
+      }
+    }
+  },
+  "block-tf-40-angebot-orange": {
+    "type": "Container",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 40,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "childrenIds": [
+          "block-tf-39-angebot-orange-kasten"
+        ]
+      }
+    }
+  },
+  "block-tf-41-angebot-gold-bild": {
+    "type": "Image",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        },
+        "textAlign": "left"
+      },
+      "props": {
+        "url": "https://listmonk-media.thinkform.studio/beispiel-angebot-gold.jpg",
+        "alt": "Beschreibung des Bildes",
+        "linkHref": "https://thinkform.studio/kontakt",
+        "contentAlignment": "middle"
+      }
+    }
+  },
+  "block-tf-42-angebot-gold-eyebrow": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#d4b06a;\"><img src=\"https://listmonk-media.thinkform.studio/status-dot-gold.png\" width=\"8\" height=\"8\" alt=\"\" style=\"display:inline-block;width:8px;height:8px;border:0;vertical-align:1px;\">&nbsp;&nbsp;Angebot</p>"
+      }
+    }
+  },
+  "block-tf-43-angebot-gold-headline": {
+    "type": "Heading",
+    "data": {
+      "style": {
+        "color": "#eceae7",
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "text": "Headline des Angebots",
+        "level": "h1"
+      }
+    }
+  },
+  "block-tf-44-angebot-gold-text": {
+    "type": "Text",
+    "data": {
+      "style": {
+        "color": "#9fa0a0",
+        "fontSize": 15,
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 16,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "markdown": false,
+        "text": "Kurzer Teaser-Text."
+      }
+    }
+  },
+  "block-tf-45-angebot-gold-button": {
+    "type": "Button",
+    "data": {
+      "style": {
+        "fontSize": 17,
+        "fontWeight": "bold",
+        "textAlign": "left",
+        "padding": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "text": "Projekt anfragen →",
+        "url": "https://thinkform.studio/kontakt",
+        "buttonStyle": "pill",
+        "size": "large",
+        "buttonBackgroundColor": "#c8a15a",
+        "buttonTextColor": "#1c1e23",
+        "fullWidth": false
+      }
+    }
+  },
+  "block-tf-46-angebot-gold-kasten": {
+    "type": "Container",
+    "data": {
+      "style": {
+        "backgroundColor": "#262a30",
+        "borderRadius": 16,
+        "padding": {
+          "top": 32,
+          "bottom": 32,
+          "left": 32,
+          "right": 32
+        }
+      },
+      "props": {
+        "childrenIds": [
+          "block-tf-41-angebot-gold-bild",
+          "block-tf-42-angebot-gold-eyebrow",
+          "block-tf-43-angebot-gold-headline",
+          "block-tf-44-angebot-gold-text",
+          "block-tf-45-angebot-gold-button"
+        ]
+      }
+    }
+  },
+  "block-tf-47-angebot-gold": {
+    "type": "Container",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 40,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "childrenIds": [
+          "block-tf-46-angebot-gold-kasten"
+        ]
+      }
+    }
+  },
+  "block-tf-48-textblock-titel": {
+    "type": "Heading",
+    "data": {
+      "style": {
+        "color": "#2d3239",
+        "fontWeight": "bold",
+        "padding": {
+          "top": 0,
+          "bottom": 8,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "text": "Ein Thema für die nächste Ausgabe?",
+        "level": "h3"
+      }
+    }
+  },
+  "block-tf-49-textblock-text": {
+    "type": "Text",
+    "data": {
+      "style": {
+        "color": "#5f646d",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 26,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "markdown": false,
+        "text": "Wenn Sie etwas beschäftigt, das ich aufgreifen soll, antworten Sie einfach auf diese E-Mail. Ich lese jede Nachricht."
+      }
+    }
+  },
+  "block-tf-50-textblock-signatur": {
+    "type": "Text",
+    "data": {
+      "style": {
+        "color": "#5f646d",
+        "fontSize": 17,
+        "fontWeight": "normal",
+        "padding": {
+          "top": 0,
+          "bottom": 48,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "markdown": false,
+        "text": "Oliver Kierepka"
+      }
+    }
+  },
+  "block-tf-51-button-orange": {
+    "type": "Button",
+    "data": {
+      "style": {
+        "fontSize": 17,
+        "fontWeight": "bold",
+        "textAlign": "left",
+        "padding": {
+          "top": 0,
+          "bottom": 40,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "text": "Button-Text →",
+        "url": "https://thinkform.studio/",
+        "buttonStyle": "pill",
+        "size": "large",
+        "buttonBackgroundColor": "#ff5500",
+        "buttonTextColor": "#ffffff",
+        "fullWidth": false
+      }
+    }
+  },
+  "block-tf-52-hinweis-text": {
+    "type": "Text",
+    "data": {
+      "style": {
+        "color": "#5f646d",
+        "fontSize": 15,
+        "fontWeight": "normal",
+        "padding": {
+          "top": 16,
+          "bottom": 16,
+          "left": 20,
+          "right": 20
+        }
+      },
+      "props": {
+        "markdown": false,
+        "text": "Hinweistext, z. B. für Termine oder Änderungen."
+      }
+    }
+  },
+  "block-tf-53-hinweis-kasten": {
+    "type": "Container",
+    "data": {
+      "style": {
+        "backgroundColor": "#fdfcfa",
+        "borderRadius": 12,
+        "padding": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "props": {
+        "childrenIds": [
+          "block-tf-52-hinweis-text"
+        ]
+      }
+    }
+  },
+  "block-tf-54-hinweis": {
+    "type": "Container",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 48,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "childrenIds": [
+          "block-tf-53-hinweis-kasten"
+        ]
+      }
+    }
+  },
+  "block-tf-55-footer": {
+    "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 32,
+          "bottom": 40,
+          "left": 24,
+          "right": 24
+        },
+        "backgroundColor": "#e9e3d9"
+      },
+      "props": {
+        "contents": "<div style=\"text-align:center;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;\"><p style=\"margin:0 0 16px 0;font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;\"><span style=\"color:#22252b;\">THINK</span><span style=\"color:#ff5500;\">FORM</span></p><p style=\"margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"{{ MessageURL }}\" style=\"color:#555961;text-decoration:underline;\">Im Browser ansehen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"https://thinkform.studio/impressum\" style=\"color:#555961;text-decoration:underline;\">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"https://thinkform.studio/datenschutz\" style=\"color:#555961;text-decoration:underline;\">Datenschutz</a></p><p style=\"margin:0 0 16px 0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;\">Sie erhalten diese E-Mail, weil Sie sich auf thinkform.studio für den Newsletter angemeldet haben.</p><p style=\"margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"{{ UnsubscribeURL }}\" style=\"color:#22252b;text-decoration:underline;\">Newsletter abbestellen</a></p><p style=\"margin:0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;\">ThinkForm Studio · 75 E 3rd St, Ste 7 · Sheridan, WY 82801<br>© {{ Date \"2006\" }} ThinkForm LLC. Alle Rechte vorbehalten.</p></div>"
+      }
+    }
+  }
+}

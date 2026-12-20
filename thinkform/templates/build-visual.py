@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""
+Erzeugt visual-newsletter.json: die ThinkForm-Newsletter-Ausgabe (Figma 653:7639) als Dokument für den
+visuellen Editor von Listmonk (Vorlagen → Neu → „Visuell“ → JSON importieren).
+
+Jeder Figma-Baustein ist ein eigenes Element (bzw. ein Container mit Elementen), das sich im Editor
+duplizieren, verschieben und löschen lässt. Wo der Editor ein Gestaltungsdetail nicht kann
+(Laufweite der Eyebrows, Textlinks mit Pfeil, Wortmarke, Footer), steht ein kleines HTML-Element.
+
+Aufruf aus der Repo-Wurzel: python3 thinkform/templates/build-visual.py
+"""
+import json
+import os
+
+MEDIA = 'https://listmonk-media.thinkform.studio'
+F = "Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+LOGO = "font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;"
+SIDE = 40  # Innenabstand links/rechts (Figma: 48 Desktop, 24 Mobil)
+
+C = {
+    'sand': '#e9e3d9', 'paper': '#f8f6f2', 'surface': '#fdfcfa', 'text': '#2d3239', 'muted': '#5f646d',
+    'footer': '#555961', 'line': '#dddbd7', 'link': '#c74200', 'accent': '#ff5500', 'tint': '#fff1e9',
+    'dark': '#262a30', 'darkText': '#eceae7', 'darkMuted': '#9fa0a0', 'gold': '#c8a15a', 'onGold': '#1c1e23',
+}
+
+doc = {}
+counter = [0]
+
+
+def pad(top=0, bottom=0, side=SIDE, left=None, right=None):
+    return {'top': top, 'bottom': bottom, 'left': side if left is None else left, 'right': side if right is None else right}
+
+
+def add(block_type, data, name):
+    counter[0] += 1
+    bid = f'block-tf-{counter[0]:02d}-{name}'
+    doc[bid] = {'type': block_type, 'data': data}
+    return bid
+
+
+def html(contents, p, name, bg=None):
+    style = {'padding': p}
+    if bg:
+        style['backgroundColor'] = bg
+    return add('Html', {'style': style, 'props': {'contents': contents}}, name)
+
+
+def heading(text, level, p, name, color=None, weight='normal'):
+    return add('Heading', {'style': {'color': color or C['text'], 'fontWeight': weight, 'padding': p},
+                           'props': {'text': text, 'level': level}}, name)
+
+
+def text(t, p, name, size=17, color=None, weight='normal'):
+    return add('Text', {'style': {'color': color or C['muted'], 'fontSize': size, 'fontWeight': weight, 'padding': p},
+                        'props': {'markdown': False, 'text': t}}, name)
+
+
+def image(url, alt, href, p, name, width=None, height=None):
+    props = {'url': url, 'alt': alt, 'linkHref': href, 'contentAlignment': 'middle'}
+    if width:
+        props['width'] = width
+    if height:
+        props['height'] = height
+    return add('Image', {'style': {'padding': p, 'textAlign': 'left'}, 'props': props}, name)
+
+
+def button(label, url, p, name, bg, fg):
+    return add('Button', {'style': {'fontSize': 17, 'fontWeight': 'bold', 'textAlign': 'left', 'padding': p},
+                          'props': {'text': label, 'url': url, 'buttonStyle': 'pill', 'size': 'large',
+                                    'buttonBackgroundColor': bg, 'buttonTextColor': fg, 'fullWidth': False}}, name)
+
+
+def eyebrow(t, color=None, dot=False):
+    # dot=True: orangefarbener Punkt; dot='status-dot-dark' / 'status-dot-gold': andere Farbe
+    dot_file = dot if isinstance(dot, str) else 'status-dot'
+    d = (f'<img src="{MEDIA}/{dot_file}.png" width="8" height="8" alt="" '
+         'style="display:inline-block;width:8px;height:8px;border:0;vertical-align:1px;">&nbsp;&nbsp;') if dot else ''
+    return (f'<p style="margin:0;font-family:{F};font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;'
+            f'text-transform:uppercase;color:{color or C["muted"]};">{d}{t}</p>')
+
+
+def link(label, url):
+    return (f'<p style="margin:0;font-family:{F};font-size:15px;font-weight:600;line-height:1.5;">'
+            f'<a href="{url}" style="color:{C["link"]};text-decoration:underline;">{label}</a>&nbsp;'
+            f'<img src="{MEDIA}/arrow-link.png" width="16" height="16" alt="" '
+            'style="display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;"></p>')
+
+
+children = []
+
+# Kopf: Wortmarke + Ausgabe (Monat/Jahr beim Versand)
+month = ('{{ index (list "Januar" "Februar" "März" "April" "Mai" "Juni" "Juli" "August" "September" "Oktober" '
+         '"November" "Dezember") (sub (atoi (Date "1")) 1) }} {{ Date "2006" }}')
+children.append(html(
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+    f'<td align="left" style="white-space:nowrap;{LOGO}"><span style="color:{C["text"]};">THINK</span>'
+    f'<span style="color:{C["accent"]};">FORM</span></td>'
+    f'<td align="right" style="font-family:{F};font-size:12px;font-weight:500;line-height:1.35;color:{C["muted"]};">'
+    f'Newsletter · {month}</td></tr></table>',
+    pad(40, 32), 'kopf'))
+
+# Intro
+children.append(heading('Impulse für die digitale Zukunft.', 'h1', pad(0, 16), 'intro-headline'))
+children.append(text('Hallo, schön, dass Sie dabei sind. In dieser Ausgabe geht es um Barrierefreiheit, skalierbare '
+                     'Design Systems und darum, wo KI im Produktalltag wirklich hilft.', pad(0, 40), 'intro-text'))
+
+# Artikel-Teaser groß
+children.append(image(f'{MEDIA}/beispiel-teaser-gross.jpg', 'Beschreibung des Bildes', 'https://thinkform.studio/insights/',
+                      pad(0, 16), 'teaser-bild'))
+children.append(html(eyebrow('Insight · 5 Min. Lesezeit'), pad(0, 8), 'teaser-eyebrow'))
+children.append(heading('Barrierefreiheit wird Pflicht: Was das BFSG für Ihre Website bedeutet', 'h3', pad(0, 8),
+                        'teaser-titel', weight='bold'))
+children.append(text('Seit Juni 2025 gelten neue Anforderungen. Ich zeige, welche Seiten betroffen sind und wo Sie '
+                     'anfangen sollten.', pad(0, 8), 'teaser-text', size=15))
+children.append(html(link('Artikel lesen', 'https://thinkform.studio/insights/'), pad(0, 24), 'teaser-link'))
+
+# Trenner
+children.append(add('Divider', {'style': {'padding': pad(8, 32)}, 'props': {'lineColor': C['line'], 'lineHeight': 1}},
+                    'trenner'))
+
+
+# Artikel-Teaser kompakt (2 Spalten: Bild 112 px + Text)
+def compact(nr, eyebrow_text, title, img):
+    left = [image(img, 'Beschreibung des Bildes', 'https://thinkform.studio/insights/', pad(0, 0, 0), f'kompakt{nr}-bild',
+                  width=112, height=112)]
+    right = [
+        html(eyebrow(eyebrow_text), pad(0, 6, 0), f'kompakt{nr}-eyebrow'),
+        heading(title, 'h3', pad(0, 6, 0), f'kompakt{nr}-titel', weight='bold'),
+        html(link('Artikel lesen', 'https://thinkform.studio/insights/'), pad(0, 0, 0), f'kompakt{nr}-link'),
+    ]
+    return add('ColumnsContainer', {
+        'style': {'padding': pad(0, 32)},
+        'props': {'columnsCount': 2, 'columnsGap': 20, 'contentAlignment': 'middle', 'fixedWidths': [112, None, None],
+                  'columns': [{'childrenIds': left}, {'childrenIds': right}, {'childrenIds': []}]},
+    }, f'kompakt{nr}')
+
+
+children.append(compact(1, 'Insight · 4 Min.', 'Design Systems skalieren: drei Lektionen aus der Praxis',
+                        f'{MEDIA}/beispiel-teaser-klein-1.jpg'))
+children.append(compact(2, 'Insight · 6 Min.', 'KI im Produktalltag: Wo ein RAG-System wirklich hilft',
+                        f'{MEDIA}/beispiel-teaser-klein-2.jpg'))
+
+# Trenner vor der Case Study
+children.append(add('Divider', {'style': {'padding': pad(0, 32)}, 'props': {'lineColor': C['line'], 'lineHeight': 1}},
+                    'trenner-2'))
+
+# Case Study (Figma 1023:10520): immer genau eine pro Ausgabe. Bild 16:9, Meta, Titel, Satz, Link.
+children.append(image(f'{MEDIA}/beispiel-case-study.jpg', 'Beschreibung des Bildes',
+                      'https://thinkform.studio/case-studies/', pad(0, 16), 'case-study-bild'))
+children.append(html(eyebrow('Case Study · Branche', C['link']), pad(0, 6), 'case-study-meta'))
+children.append(heading('Titel der Case Study', 'h3', pad(0, 6), 'case-study-titel', weight='bold'))
+children.append(text('Kurzbeschreibung in einem Satz.', pad(0, 6), 'case-study-text', size=15))
+children.append(html(link('Case Study ansehen', 'https://thinkform.studio/case-studies/'), pad(0, 40),
+                     'case-study-link'))
+
+# Logo-Leiste (Figma 1025:19415): gleich breite Tabellenzellen, Logos max. 28 px hoch, PNG @2x.
+# Für drei Logos im Editor ein <td> löschen. Logos tauschen: PNG @2x hochladen, src und width anpassen.
+LOGOS = [('logo-mercedes', 'Mercedes-Benz', 100, 25), ('logo-rewe', 'REWE digital', 100, 18),
+         ('logo-stadtkoeln', 'Stadt Köln', 100, 22), ('logo-rhenag', 'rhenag', 96, 28)]
+# Zwei Paare als inline-block: Desktop eine Reihe mit 4 Logos, Handy (und Outlook) 2 × 2 wie in Figma.
+def logo_pair(pair):
+    cells = ''.join(
+        f'<td width="50%" align="center" valign="middle" style="height:48px;padding:0 4px;">'
+        f'<img src="{MEDIA}/{f}.png" width="{w}" alt="{alt}" '
+        f'style="display:block;margin:0 auto;width:100%;max-width:{w}px;height:auto;border:0;"></td>'
+        for f, alt, w, _h in pair)
+    return ('<div style="display:inline-block;width:100%;max-width:260px;vertical-align:middle;">'
+            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+            f'style="table-layout:fixed;"><tr>{cells}</tr></table></div>')
+
+
+children.append(html(
+    f'<p style="margin:0 0 16px 0;text-align:center;font-family:{F};font-size:12px;font-weight:500;line-height:1.2;'
+    f'letter-spacing:1.7px;text-transform:uppercase;color:{C["muted"]};">Marken, für die ich gearbeitet habe</p>'
+    f'<div style="text-align:center;font-size:0;line-height:0;">{logo_pair(LOGOS[:2])}{logo_pair(LOGOS[2:])}</div>',
+    pad(0, 40), 'logo-leiste'))
+
+# Projektkapazität (dunkler Kasten)
+box = [
+    html(eyebrow('Freie Projektkapazitäten', C['darkMuted'], dot=True), pad(0, 16, 0), 'kapazitaet-eyebrow'),
+    heading('Ab Februar wieder Zeit für neue Projekte.', 'h1', pad(0, 16, 0), 'kapazitaet-headline', color=C['darkText']),
+    html('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+         f'<td style="border:1px solid #6f6043;border-radius:999px;padding:8px 14px;font-family:{F};font-size:15px;'
+         f'font-weight:500;line-height:1.4;color:{C["darkText"]};white-space:nowrap;">'
+         f'<img src="{MEDIA}/icon-calendar.png" width="16" height="16" alt="" '
+         'style="display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;">&nbsp;&nbsp;Februar – April 2027'
+         '</td></tr></table>', pad(0, 16, 0), 'kapazitaet-zeitraum'),
+    text('Für UX-Beratung, Produktdesign oder Frontend-Entwicklung – remote oder bei Ihnen vor Ort. Sprechen Sie mich '
+         'gern frühzeitig an.', pad(0, 16, 0), 'kapazitaet-text', size=15, color=C['darkMuted']),
+    button('Projekt anfragen →', 'https://thinkform.studio/kontakt', pad(0, 0, 0), 'kapazitaet-button', C['gold'], C['onGold']),
+]
+inner = add('Container', {'style': {'backgroundColor': C['dark'], 'borderRadius': 20, 'padding': pad(32, 32, 32)},
+                          'props': {'childrenIds': box}}, 'kapazitaet-kasten')
+# Äußerer Container nur für den seitlichen Abstand (Container haben im Editor keinen Außenabstand).
+children.append(add('Container', {'style': {'padding': pad(0, 40)}, 'props': {'childrenIds': [inner]}}, 'kapazitaet'))
+
+
+# Angebot (Figma 1027:10808): Ton Orange für Standard-Angebote, Ton Gold für hochwertige Angebote.
+# Bild optional: Element im Editor löschen, wenn kein Bild gebraucht wird.
+def angebot(ton, bg, img, dot, eyebrow_color, head_color, text_color, btn_bg, btn_fg):
+    n = f'angebot-{ton}'
+    box = [
+        image(f'{MEDIA}/{img}', 'Beschreibung des Bildes', 'https://thinkform.studio/kontakt', pad(0, 16, 0), f'{n}-bild'),
+        html(eyebrow('Angebot', eyebrow_color, dot=dot), pad(0, 16, 0), f'{n}-eyebrow'),
+        heading('Headline des Angebots', 'h1', pad(0, 16, 0), f'{n}-headline', color=head_color),
+        text('Kurzer Teaser-Text.', pad(0, 16, 0), f'{n}-text', size=15, color=text_color),
+        button('Projekt anfragen →', 'https://thinkform.studio/kontakt', pad(0, 0, 0), f'{n}-button', btn_bg, btn_fg),
+    ]
+    inner_box = add('Container', {'style': {'backgroundColor': bg, 'borderRadius': 16, 'padding': pad(32, 32, 32)},
+                                  'props': {'childrenIds': box}}, f'{n}-kasten')
+    return add('Container', {'style': {'padding': pad(0, 40)}, 'props': {'childrenIds': [inner_box]}}, n)
+
+
+children.append(angebot('orange', C['accent'], 'beispiel-angebot-orange.jpg', 'status-dot-dark', C['onGold'],
+                        C['onGold'], '#2d2016', C['dark'], C['surface']))
+children.append(angebot('gold', C['dark'], 'beispiel-angebot-gold.jpg', 'status-dot-gold', '#d4b06a',
+                        C['darkText'], C['darkMuted'], C['gold'], C['onGold']))
+
+# Textblock mit Signatur
+children.append(heading('Ein Thema für die nächste Ausgabe?', 'h3', pad(0, 8), 'textblock-titel', weight='bold'))
+children.append(text('Wenn Sie etwas beschäftigt, das ich aufgreifen soll, antworten Sie einfach auf diese E-Mail. '
+                     'Ich lese jede Nachricht.', pad(0, 26), 'textblock-text'))
+children.append(text('Oliver Kierepka', pad(0, 48), 'textblock-signatur'))
+
+# Weitere Bausteine zum Kopieren: orangefarbener Button und Hinweis-Kasten
+children.append(button('Button-Text →', 'https://thinkform.studio/', pad(0, 40), 'button-orange', C['accent'], '#ffffff'))
+note = [text('Hinweistext, z. B. für Termine oder Änderungen.', pad(16, 16, 20), 'hinweis-text', size=15)]
+note_box = add('Container', {'style': {'backgroundColor': C['surface'], 'borderRadius': 12, 'padding': pad(0, 0, 0)},
+                             'props': {'childrenIds': note}}, 'hinweis-kasten')
+children.append(add('Container', {'style': {'padding': pad(0, 48)}, 'props': {'childrenIds': [note_box]}}, 'hinweis'))
+
+# Footer (auf Sand, wirkt wie außerhalb der Karte). Abmeldelink und Browser-Ansicht sind Pflicht.
+children.append(html(
+    f'<div style="text-align:center;font-family:{F};">'
+    f'<p style="margin:0 0 16px 0;{LOGO}"><span style="color:#22252b;">THINK</span><span style="color:{C["accent"]};">FORM</span></p>'
+    f'<p style="margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;">'
+    f'<a href="{{{{ MessageURL }}}}" style="color:{C["footer"]};text-decoration:underline;">Im Browser ansehen</a>&nbsp;&nbsp;&nbsp;&nbsp;'
+    f'<a href="https://thinkform.studio/impressum" style="color:{C["footer"]};text-decoration:underline;">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;'
+    f'<a href="https://thinkform.studio/datenschutz" style="color:{C["footer"]};text-decoration:underline;">Datenschutz</a></p>'
+    f'<p style="margin:0 0 16px 0;font-size:12px;font-weight:500;line-height:1.35;color:{C["footer"]};">Sie erhalten diese '
+    f'E-Mail, weil Sie sich auf thinkform.studio für den Newsletter angemeldet haben.</p>'
+    f'<p style="margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;"><a href="{{{{ UnsubscribeURL }}}}" '
+    f'style="color:#22252b;text-decoration:underline;">Newsletter abbestellen</a></p>'
+    f'<p style="margin:0;font-size:12px;font-weight:500;line-height:1.35;color:{C["footer"]};">ThinkForm Studio · 75 E 3rd St, '
+    f'Ste 7 · Sheridan, WY 82801<br>© {{{{ Date "2006" }}}} ThinkForm LLC. Alle Rechte vorbehalten.</p></div>',
+    pad(32, 40, 24), 'footer', bg=C['sand']))
+
+doc = {'root': {'type': 'EmailLayout', 'data': {
+    'backdropColor': C['sand'], 'canvasColor': C['paper'], 'textColor': C['muted'], 'borderRadius': 24,
+    'fontFamily': 'MODERN_SANS', 'outlook': True, 'childrenIds': children}}, **doc}
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'visual-newsletter.json')
+with open(out, 'w', encoding='utf-8') as f:
+    json.dump(doc, f, ensure_ascii=False, indent=2)
+    f.write('\n')
+print('geschrieben:', out, f'({len(doc) - 1} Elemente)')

@@ -6,7 +6,7 @@
   z. B. aus n8n nach der Abmeldung. Betreff in der Vorlage: „Sie haben sich vom ThinkForm-Newsletter abgemeldet“.
 */ -}}
 <!doctype html>
-<html lang="de">
+<html lang="de" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,11 @@
 <meta name="supported-color-schemes" content="light">
 <base target="_blank">
 <title>Sie haben sich abgemeldet</title>
+{{ Safe `<!--[if mso]>
+<noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+<style>body, table, td, p, a, span, h1, h2, h3, li { font-family: Arial, Helvetica, sans-serif !important; }</style>
+<![endif]-->` }}
+
 <style>
   @font-face { font-family: 'Figtree'; font-style: normal; font-weight: 300 900; src: url('https://thinkform.studio/fonts/figtree-variable.woff2') format('woff2'); }
   @font-face { font-family: 'Jost'; font-style: normal; font-weight: 100 900; src: url('https://thinkform.studio/fonts/jost-variable.woff2') format('woff2'); }
