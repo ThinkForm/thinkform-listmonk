@@ -14,7 +14,9 @@ import os
 
 MEDIA = 'https://listmonk-media.thinkform.studio'
 F = "Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
-LOGO = "font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;"
+# Logo immer als Bild (PNG @2x, 136 × 22 px), nie als Text.
+LOGO_IMG = (f'<a href="https://thinkform.studio" style="display:inline-block;"><img src="{MEDIA}/thinkform-logo.png" '
+            'width="136" height="22" alt="ThinkForm" style="display:block;width:136px;height:22px;border:0;"></a>')
 IMG = f'{MEDIA}/image.jpeg'  # Standardbild für alle Bild-Elemente (im Editor pro Ausgabe tauschen)
 SIDE = 40  # Innenabstand links/rechts (Figma: 48 Desktop, 24 Mobil)
 
@@ -99,8 +101,7 @@ month = ('{{ index (list "Januar" "Februar" "März" "April" "Mai" "Juni" "Juli" 
          '"November" "Dezember") (sub (atoi (Date "1")) 1) }} {{ Date "2006" }}')
 children.append(html(
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-    f'<td align="left" style="white-space:nowrap;{LOGO}"><span style="color:{C["text"]};">THINK</span>'
-    f'<span style="color:{C["accent"]};">FORM</span></td>'
+    f'<td align="left" style="line-height:0;">{LOGO_IMG}</td>'
     f'<td align="right" style="font-family:{F};font-size:12px;font-weight:500;line-height:1.35;color:{C["muted"]};">'
     f'Newsletter · {month}</td></tr></table>',
     pad(40, 32), 'kopf'))
@@ -245,7 +246,8 @@ children.append(add('Container', {'style': {'padding': pad(0, 48)}, 'props': {'c
 # TrackView = Zählpixel für Öffnungen (visuelle Kampagnen haben kein Basis-Template, deshalb steht es hier).
 children.append(html(
     f'<div style="text-align:center;font-family:{F};">'
-    f'<p style="margin:0 0 16px 0;{LOGO}"><span style="color:#22252b;">THINK</span><span style="color:{C["accent"]};">FORM</span></p>'
+    f'<div style="margin:0 0 16px 0;line-height:0;text-align:center;">'
+    f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td>{LOGO_IMG}</td></tr></table></div>'
     f'<p style="margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;">'
     f'<a href="{{{{ MessageURL }}}}" style="color:{C["footer"]};text-decoration:underline;">Im Browser ansehen</a>&nbsp;&nbsp;&nbsp;&nbsp;'
     f'<a href="https://thinkform.studio/impressum" style="color:{C["footer"]};text-decoration:underline;">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;'
