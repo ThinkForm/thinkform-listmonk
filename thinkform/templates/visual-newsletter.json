@@ -10,7 +10,7 @@
       "outlook": true,
       "childrenIds": [
         "block-tf-01-kopf",
-        "block-tf-02-intro-headline",
+        "block-tf-02-intro-anrede",
         "block-tf-03-intro-text",
         "block-tf-04-teaser-bild",
         "block-tf-05-teaser-eyebrow",
@@ -26,16 +26,18 @@
         "block-tf-23-case-study-titel",
         "block-tf-24-case-study-text",
         "block-tf-25-case-study-link",
-        "block-tf-26-logo-leiste",
-        "block-tf-33-kapazitaet",
-        "block-tf-40-angebot-orange",
-        "block-tf-47-angebot-gold",
-        "block-tf-48-textblock-titel",
-        "block-tf-49-textblock-text",
-        "block-tf-50-textblock-signatur",
-        "block-tf-51-button-orange",
-        "block-tf-54-hinweis",
-        "block-tf-55-footer"
+        "block-tf-26-logos-titel",
+        "block-tf-29-logos-zeile1",
+        "block-tf-32-logos-zeile2",
+        "block-tf-39-kapazitaet",
+        "block-tf-46-angebot-orange",
+        "block-tf-53-angebot-gold",
+        "block-tf-54-textblock-titel",
+        "block-tf-55-textblock-text",
+        "block-tf-56-textblock-signatur",
+        "block-tf-57-button-orange",
+        "block-tf-60-hinweis",
+        "block-tf-61-footer"
       ]
     }
   },
@@ -55,7 +57,7 @@
       }
     }
   },
-  "block-tf-02-intro-headline": {
+  "block-tf-02-intro-anrede": {
     "type": "Heading",
     "data": {
       "style": {
@@ -69,7 +71,7 @@
         }
       },
       "props": {
-        "text": "Impulse für die digitale Zukunft.",
+        "text": "Hallo {{ .Subscriber.Name }},",
         "level": "h1"
       }
     }
@@ -90,7 +92,7 @@
       },
       "props": {
         "markdown": false,
-        "text": "Hallo, schön, dass Sie dabei sind. In dieser Ausgabe geht es um Barrierefreiheit, skalierbare Design Systems und darum, wo KI im Produktalltag wirklich hilft."
+        "text": "schön, dass Sie dabei sind. In dieser Ausgabe geht es um Barrierefreiheit, skalierbare Design Systems und darum, wo KI im Produktalltag wirklich hilft."
       }
     }
   },
@@ -107,9 +109,9 @@
         "textAlign": "left"
       },
       "props": {
-        "url": "https://listmonk-media.thinkform.studio/beispiel-teaser-gross.jpg",
+        "url": "https://listmonk-media.thinkform.studio/image.jpeg",
         "alt": "Beschreibung des Bildes",
-        "linkHref": "https://thinkform.studio/insights/",
+        "linkHref": "https://thinkform.studio/insights/@TrackLink",
         "contentAlignment": "middle"
       }
     }
@@ -181,7 +183,7 @@
         }
       },
       "props": {
-        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/insights/\" style=\"color:#c74200;text-decoration:underline;\">Artikel lesen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/insights/@TrackLink\" style=\"color:#c74200;text-decoration:underline;\">Artikel lesen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
       }
     }
   },
@@ -215,12 +217,11 @@
         "textAlign": "left"
       },
       "props": {
-        "url": "https://listmonk-media.thinkform.studio/beispiel-teaser-klein-1.jpg",
+        "url": "https://listmonk-media.thinkform.studio/image.jpeg",
         "alt": "Beschreibung des Bildes",
-        "linkHref": "https://thinkform.studio/insights/",
+        "linkHref": "https://thinkform.studio/insights/@TrackLink",
         "contentAlignment": "middle",
-        "width": 112,
-        "height": 112
+        "width": 112
       }
     }
   },
@@ -271,7 +272,7 @@
         }
       },
       "props": {
-        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/insights/\" style=\"color:#c74200;text-decoration:underline;\">Artikel lesen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/insights/@TrackLink\" style=\"color:#c74200;text-decoration:underline;\">Artikel lesen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
       }
     }
   },
@@ -328,12 +329,11 @@
         "textAlign": "left"
       },
       "props": {
-        "url": "https://listmonk-media.thinkform.studio/beispiel-teaser-klein-2.jpg",
+        "url": "https://listmonk-media.thinkform.studio/image.jpeg",
         "alt": "Beschreibung des Bildes",
-        "linkHref": "https://thinkform.studio/insights/",
+        "linkHref": "https://thinkform.studio/insights/@TrackLink",
         "contentAlignment": "middle",
-        "width": 112,
-        "height": 112
+        "width": 112
       }
     }
   },
@@ -384,7 +384,7 @@
         }
       },
       "props": {
-        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/insights/\" style=\"color:#c74200;text-decoration:underline;\">Artikel lesen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/insights/@TrackLink\" style=\"color:#c74200;text-decoration:underline;\">Artikel lesen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
       }
     }
   },
@@ -458,9 +458,9 @@
         "textAlign": "left"
       },
       "props": {
-        "url": "https://listmonk-media.thinkform.studio/beispiel-case-study.jpg",
+        "url": "https://listmonk-media.thinkform.studio/image.jpeg",
         "alt": "Beschreibung des Bildes",
-        "linkHref": "https://thinkform.studio/case-studies/",
+        "linkHref": "https://thinkform.studio/case-studies/@TrackLink",
         "contentAlignment": "middle"
       }
     }
@@ -532,12 +532,145 @@
         }
       },
       "props": {
-        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/case-studies/\" style=\"color:#c74200;text-decoration:underline;\">Case Study ansehen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
+        "contents": "<p style=\"margin:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"https://thinkform.studio/case-studies/@TrackLink\" style=\"color:#c74200;text-decoration:underline;\">Case Study ansehen</a>&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-link.png\" width=\"16\" height=\"16\" alt=\"\" style=\"display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;\"></p>"
       }
     }
   },
-  "block-tf-26-logo-leiste": {
+  "block-tf-26-logos-titel": {
     "type": "Html",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 8,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "contents": "<p style=\"margin:0;text-align:center;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#5f646d;\">Marken, für die ich gearbeitet habe</p>"
+      }
+    }
+  },
+  "block-tf-27-logo-1-1": {
+    "type": "Image",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 10,
+          "bottom": 10,
+          "left": 0,
+          "right": 0
+        },
+        "textAlign": "center"
+      },
+      "props": {
+        "url": "https://listmonk-media.thinkform.studio/logo-mercedes.png",
+        "alt": "Mercedes-Benz",
+        "linkHref": null,
+        "contentAlignment": "middle",
+        "width": 100
+      }
+    }
+  },
+  "block-tf-28-logo-1-2": {
+    "type": "Image",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 10,
+          "bottom": 10,
+          "left": 0,
+          "right": 0
+        },
+        "textAlign": "center"
+      },
+      "props": {
+        "url": "https://listmonk-media.thinkform.studio/logo-rewedigital.png",
+        "alt": "REWE digital",
+        "linkHref": null,
+        "contentAlignment": "middle",
+        "width": 100
+      }
+    }
+  },
+  "block-tf-29-logos-zeile1": {
+    "type": "ColumnsContainer",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 0,
+          "bottom": 0,
+          "left": 40,
+          "right": 40
+        }
+      },
+      "props": {
+        "columnsCount": 2,
+        "columnsGap": 16,
+        "contentAlignment": "middle",
+        "columns": [
+          {
+            "childrenIds": [
+              "block-tf-27-logo-1-1"
+            ]
+          },
+          {
+            "childrenIds": [
+              "block-tf-28-logo-1-2"
+            ]
+          },
+          {
+            "childrenIds": []
+          }
+        ]
+      }
+    }
+  },
+  "block-tf-30-logo-2-1": {
+    "type": "Image",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 10,
+          "bottom": 10,
+          "left": 0,
+          "right": 0
+        },
+        "textAlign": "center"
+      },
+      "props": {
+        "url": "https://listmonk-media.thinkform.studio/logo-stadtkoeln.png",
+        "alt": "Stadt Köln",
+        "linkHref": null,
+        "contentAlignment": "middle",
+        "width": 100
+      }
+    }
+  },
+  "block-tf-31-logo-2-2": {
+    "type": "Image",
+    "data": {
+      "style": {
+        "padding": {
+          "top": 10,
+          "bottom": 10,
+          "left": 0,
+          "right": 0
+        },
+        "textAlign": "center"
+      },
+      "props": {
+        "url": "https://listmonk-media.thinkform.studio/logo-rhenag.png",
+        "alt": "rhenag",
+        "linkHref": null,
+        "contentAlignment": "middle",
+        "width": 79
+      }
+    }
+  },
+  "block-tf-32-logos-zeile2": {
+    "type": "ColumnsContainer",
     "data": {
       "style": {
         "padding": {
@@ -548,11 +681,28 @@
         }
       },
       "props": {
-        "contents": "<p style=\"margin:0 0 16px 0;text-align:center;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:#5f646d;\">Marken, für die ich gearbeitet habe</p><div style=\"text-align:center;font-size:0;line-height:0;\"><div style=\"display:inline-block;width:100%;max-width:260px;vertical-align:middle;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"table-layout:fixed;\"><tr><td width=\"50%\" align=\"center\" valign=\"middle\" style=\"height:48px;padding:0 4px;\"><img src=\"https://listmonk-media.thinkform.studio/logo-mercedes.png\" width=\"100\" alt=\"Mercedes-Benz\" style=\"display:block;margin:0 auto;width:100%;max-width:100px;height:auto;border:0;\"></td><td width=\"50%\" align=\"center\" valign=\"middle\" style=\"height:48px;padding:0 4px;\"><img src=\"https://listmonk-media.thinkform.studio/logo-rewe.png\" width=\"100\" alt=\"REWE digital\" style=\"display:block;margin:0 auto;width:100%;max-width:100px;height:auto;border:0;\"></td></tr></table></div><div style=\"display:inline-block;width:100%;max-width:260px;vertical-align:middle;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"table-layout:fixed;\"><tr><td width=\"50%\" align=\"center\" valign=\"middle\" style=\"height:48px;padding:0 4px;\"><img src=\"https://listmonk-media.thinkform.studio/logo-stadtkoeln.png\" width=\"100\" alt=\"Stadt Köln\" style=\"display:block;margin:0 auto;width:100%;max-width:100px;height:auto;border:0;\"></td><td width=\"50%\" align=\"center\" valign=\"middle\" style=\"height:48px;padding:0 4px;\"><img src=\"https://listmonk-media.thinkform.studio/logo-rhenag.png\" width=\"96\" alt=\"rhenag\" style=\"display:block;margin:0 auto;width:100%;max-width:96px;height:auto;border:0;\"></td></tr></table></div></div>"
+        "columnsCount": 2,
+        "columnsGap": 16,
+        "contentAlignment": "middle",
+        "columns": [
+          {
+            "childrenIds": [
+              "block-tf-30-logo-2-1"
+            ]
+          },
+          {
+            "childrenIds": [
+              "block-tf-31-logo-2-2"
+            ]
+          },
+          {
+            "childrenIds": []
+          }
+        ]
       }
     }
   },
-  "block-tf-27-kapazitaet-eyebrow": {
+  "block-tf-33-kapazitaet-eyebrow": {
     "type": "Html",
     "data": {
       "style": {
@@ -568,7 +718,7 @@
       }
     }
   },
-  "block-tf-28-kapazitaet-headline": {
+  "block-tf-34-kapazitaet-headline": {
     "type": "Heading",
     "data": {
       "style": {
@@ -587,7 +737,7 @@
       }
     }
   },
-  "block-tf-29-kapazitaet-zeitraum": {
+  "block-tf-35-kapazitaet-zeitraum": {
     "type": "Html",
     "data": {
       "style": {
@@ -603,7 +753,7 @@
       }
     }
   },
-  "block-tf-30-kapazitaet-text": {
+  "block-tf-36-kapazitaet-text": {
     "type": "Text",
     "data": {
       "style": {
@@ -623,7 +773,7 @@
       }
     }
   },
-  "block-tf-31-kapazitaet-button": {
+  "block-tf-37-kapazitaet-button": {
     "type": "Button",
     "data": {
       "style": {
@@ -639,7 +789,7 @@
       },
       "props": {
         "text": "Projekt anfragen →",
-        "url": "https://thinkform.studio/kontakt",
+        "url": "https://thinkform.studio/kontakt@TrackLink",
         "buttonStyle": "pill",
         "size": "large",
         "buttonBackgroundColor": "#c8a15a",
@@ -648,7 +798,7 @@
       }
     }
   },
-  "block-tf-32-kapazitaet-kasten": {
+  "block-tf-38-kapazitaet-kasten": {
     "type": "Container",
     "data": {
       "style": {
@@ -663,16 +813,16 @@
       },
       "props": {
         "childrenIds": [
-          "block-tf-27-kapazitaet-eyebrow",
-          "block-tf-28-kapazitaet-headline",
-          "block-tf-29-kapazitaet-zeitraum",
-          "block-tf-30-kapazitaet-text",
-          "block-tf-31-kapazitaet-button"
+          "block-tf-33-kapazitaet-eyebrow",
+          "block-tf-34-kapazitaet-headline",
+          "block-tf-35-kapazitaet-zeitraum",
+          "block-tf-36-kapazitaet-text",
+          "block-tf-37-kapazitaet-button"
         ]
       }
     }
   },
-  "block-tf-33-kapazitaet": {
+  "block-tf-39-kapazitaet": {
     "type": "Container",
     "data": {
       "style": {
@@ -685,12 +835,12 @@
       },
       "props": {
         "childrenIds": [
-          "block-tf-32-kapazitaet-kasten"
+          "block-tf-38-kapazitaet-kasten"
         ]
       }
     }
   },
-  "block-tf-34-angebot-orange-bild": {
+  "block-tf-40-angebot-orange-bild": {
     "type": "Image",
     "data": {
       "style": {
@@ -703,14 +853,14 @@
         "textAlign": "left"
       },
       "props": {
-        "url": "https://listmonk-media.thinkform.studio/beispiel-angebot-orange.jpg",
+        "url": "https://listmonk-media.thinkform.studio/image.jpeg",
         "alt": "Beschreibung des Bildes",
-        "linkHref": "https://thinkform.studio/kontakt",
+        "linkHref": "https://thinkform.studio/kontakt@TrackLink",
         "contentAlignment": "middle"
       }
     }
   },
-  "block-tf-35-angebot-orange-eyebrow": {
+  "block-tf-41-angebot-orange-eyebrow": {
     "type": "Html",
     "data": {
       "style": {
@@ -726,7 +876,7 @@
       }
     }
   },
-  "block-tf-36-angebot-orange-headline": {
+  "block-tf-42-angebot-orange-headline": {
     "type": "Heading",
     "data": {
       "style": {
@@ -745,7 +895,7 @@
       }
     }
   },
-  "block-tf-37-angebot-orange-text": {
+  "block-tf-43-angebot-orange-text": {
     "type": "Text",
     "data": {
       "style": {
@@ -765,7 +915,7 @@
       }
     }
   },
-  "block-tf-38-angebot-orange-button": {
+  "block-tf-44-angebot-orange-button": {
     "type": "Button",
     "data": {
       "style": {
@@ -781,7 +931,7 @@
       },
       "props": {
         "text": "Projekt anfragen →",
-        "url": "https://thinkform.studio/kontakt",
+        "url": "https://thinkform.studio/kontakt@TrackLink",
         "buttonStyle": "pill",
         "size": "large",
         "buttonBackgroundColor": "#262a30",
@@ -790,7 +940,7 @@
       }
     }
   },
-  "block-tf-39-angebot-orange-kasten": {
+  "block-tf-45-angebot-orange-kasten": {
     "type": "Container",
     "data": {
       "style": {
@@ -805,16 +955,16 @@
       },
       "props": {
         "childrenIds": [
-          "block-tf-34-angebot-orange-bild",
-          "block-tf-35-angebot-orange-eyebrow",
-          "block-tf-36-angebot-orange-headline",
-          "block-tf-37-angebot-orange-text",
-          "block-tf-38-angebot-orange-button"
+          "block-tf-40-angebot-orange-bild",
+          "block-tf-41-angebot-orange-eyebrow",
+          "block-tf-42-angebot-orange-headline",
+          "block-tf-43-angebot-orange-text",
+          "block-tf-44-angebot-orange-button"
         ]
       }
     }
   },
-  "block-tf-40-angebot-orange": {
+  "block-tf-46-angebot-orange": {
     "type": "Container",
     "data": {
       "style": {
@@ -827,12 +977,12 @@
       },
       "props": {
         "childrenIds": [
-          "block-tf-39-angebot-orange-kasten"
+          "block-tf-45-angebot-orange-kasten"
         ]
       }
     }
   },
-  "block-tf-41-angebot-gold-bild": {
+  "block-tf-47-angebot-gold-bild": {
     "type": "Image",
     "data": {
       "style": {
@@ -845,14 +995,14 @@
         "textAlign": "left"
       },
       "props": {
-        "url": "https://listmonk-media.thinkform.studio/beispiel-angebot-gold.jpg",
+        "url": "https://listmonk-media.thinkform.studio/image.jpeg",
         "alt": "Beschreibung des Bildes",
-        "linkHref": "https://thinkform.studio/kontakt",
+        "linkHref": "https://thinkform.studio/kontakt@TrackLink",
         "contentAlignment": "middle"
       }
     }
   },
-  "block-tf-42-angebot-gold-eyebrow": {
+  "block-tf-48-angebot-gold-eyebrow": {
     "type": "Html",
     "data": {
       "style": {
@@ -868,7 +1018,7 @@
       }
     }
   },
-  "block-tf-43-angebot-gold-headline": {
+  "block-tf-49-angebot-gold-headline": {
     "type": "Heading",
     "data": {
       "style": {
@@ -887,7 +1037,7 @@
       }
     }
   },
-  "block-tf-44-angebot-gold-text": {
+  "block-tf-50-angebot-gold-text": {
     "type": "Text",
     "data": {
       "style": {
@@ -907,7 +1057,7 @@
       }
     }
   },
-  "block-tf-45-angebot-gold-button": {
+  "block-tf-51-angebot-gold-button": {
     "type": "Button",
     "data": {
       "style": {
@@ -923,7 +1073,7 @@
       },
       "props": {
         "text": "Projekt anfragen →",
-        "url": "https://thinkform.studio/kontakt",
+        "url": "https://thinkform.studio/kontakt@TrackLink",
         "buttonStyle": "pill",
         "size": "large",
         "buttonBackgroundColor": "#c8a15a",
@@ -932,7 +1082,7 @@
       }
     }
   },
-  "block-tf-46-angebot-gold-kasten": {
+  "block-tf-52-angebot-gold-kasten": {
     "type": "Container",
     "data": {
       "style": {
@@ -947,16 +1097,16 @@
       },
       "props": {
         "childrenIds": [
-          "block-tf-41-angebot-gold-bild",
-          "block-tf-42-angebot-gold-eyebrow",
-          "block-tf-43-angebot-gold-headline",
-          "block-tf-44-angebot-gold-text",
-          "block-tf-45-angebot-gold-button"
+          "block-tf-47-angebot-gold-bild",
+          "block-tf-48-angebot-gold-eyebrow",
+          "block-tf-49-angebot-gold-headline",
+          "block-tf-50-angebot-gold-text",
+          "block-tf-51-angebot-gold-button"
         ]
       }
     }
   },
-  "block-tf-47-angebot-gold": {
+  "block-tf-53-angebot-gold": {
     "type": "Container",
     "data": {
       "style": {
@@ -969,12 +1119,12 @@
       },
       "props": {
         "childrenIds": [
-          "block-tf-46-angebot-gold-kasten"
+          "block-tf-52-angebot-gold-kasten"
         ]
       }
     }
   },
-  "block-tf-48-textblock-titel": {
+  "block-tf-54-textblock-titel": {
     "type": "Heading",
     "data": {
       "style": {
@@ -993,7 +1143,7 @@
       }
     }
   },
-  "block-tf-49-textblock-text": {
+  "block-tf-55-textblock-text": {
     "type": "Text",
     "data": {
       "style": {
@@ -1013,7 +1163,7 @@
       }
     }
   },
-  "block-tf-50-textblock-signatur": {
+  "block-tf-56-textblock-signatur": {
     "type": "Text",
     "data": {
       "style": {
@@ -1033,7 +1183,7 @@
       }
     }
   },
-  "block-tf-51-button-orange": {
+  "block-tf-57-button-orange": {
     "type": "Button",
     "data": {
       "style": {
@@ -1049,7 +1199,7 @@
       },
       "props": {
         "text": "Button-Text →",
-        "url": "https://thinkform.studio/",
+        "url": "https://thinkform.studio/@TrackLink",
         "buttonStyle": "pill",
         "size": "large",
         "buttonBackgroundColor": "#ff5500",
@@ -1058,7 +1208,7 @@
       }
     }
   },
-  "block-tf-52-hinweis-text": {
+  "block-tf-58-hinweis-text": {
     "type": "Text",
     "data": {
       "style": {
@@ -1078,7 +1228,7 @@
       }
     }
   },
-  "block-tf-53-hinweis-kasten": {
+  "block-tf-59-hinweis-kasten": {
     "type": "Container",
     "data": {
       "style": {
@@ -1093,12 +1243,12 @@
       },
       "props": {
         "childrenIds": [
-          "block-tf-52-hinweis-text"
+          "block-tf-58-hinweis-text"
         ]
       }
     }
   },
-  "block-tf-54-hinweis": {
+  "block-tf-60-hinweis": {
     "type": "Container",
     "data": {
       "style": {
@@ -1111,12 +1261,12 @@
       },
       "props": {
         "childrenIds": [
-          "block-tf-53-hinweis-kasten"
+          "block-tf-59-hinweis-kasten"
         ]
       }
     }
   },
-  "block-tf-55-footer": {
+  "block-tf-61-footer": {
     "type": "Html",
     "data": {
       "style": {
@@ -1129,7 +1279,7 @@
         "backgroundColor": "#e9e3d9"
       },
       "props": {
-        "contents": "<div style=\"text-align:center;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;\"><p style=\"margin:0 0 16px 0;font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;\"><span style=\"color:#22252b;\">THINK</span><span style=\"color:#ff5500;\">FORM</span></p><p style=\"margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"{{ MessageURL }}\" style=\"color:#555961;text-decoration:underline;\">Im Browser ansehen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"https://thinkform.studio/impressum\" style=\"color:#555961;text-decoration:underline;\">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"https://thinkform.studio/datenschutz\" style=\"color:#555961;text-decoration:underline;\">Datenschutz</a></p><p style=\"margin:0 0 16px 0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;\">Sie erhalten diese E-Mail, weil Sie sich auf thinkform.studio für den Newsletter angemeldet haben.</p><p style=\"margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"{{ UnsubscribeURL }}\" style=\"color:#22252b;text-decoration:underline;\">Newsletter abbestellen</a></p><p style=\"margin:0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;\">ThinkForm Studio · 75 E 3rd St, Ste 7 · Sheridan, WY 82801<br>© {{ Date \"2006\" }} ThinkForm LLC. Alle Rechte vorbehalten.</p></div>"
+        "contents": "<div style=\"text-align:center;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;\"><p style=\"margin:0 0 16px 0;font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;\"><span style=\"color:#22252b;\">THINK</span><span style=\"color:#ff5500;\">FORM</span></p><p style=\"margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"{{ MessageURL }}\" style=\"color:#555961;text-decoration:underline;\">Im Browser ansehen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"https://thinkform.studio/impressum\" style=\"color:#555961;text-decoration:underline;\">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"https://thinkform.studio/datenschutz\" style=\"color:#555961;text-decoration:underline;\">Datenschutz</a></p><p style=\"margin:0 0 16px 0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;\">Sie erhalten diese E-Mail, weil Sie sich auf thinkform.studio für den Newsletter angemeldet haben.</p><p style=\"margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"{{ UnsubscribeURL }}\" style=\"color:#22252b;text-decoration:underline;\">Newsletter abbestellen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"{{ ManageURL }}\" style=\"color:#555961;text-decoration:underline;\">Einstellungen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"{{ ArchiveURL }}\" style=\"color:#555961;text-decoration:underline;\">Alle Ausgaben</a></p><p style=\"margin:0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;\">ThinkForm Studio · 75 E 3rd St, Ste 7 · Sheridan, WY 82801<br>© {{ Date \"2006\" }} ThinkForm LLC. Alle Rechte vorbehalten.</p></div><span style=\"font-size:0;line-height:0;\">{{ TrackView }}</span>"
       }
     }
   }

@@ -17,7 +17,12 @@ services:
       - listmonk-data:/var/lib/postgresql/data
 
   app:
-    image: listmonk/listmonk:latest
+    # Listmonk v6.2.0 mit ThinkForm-Vorlagen (System-Mails, öffentliche Seiten, deutsche Texte in Sie-Form).
+    # Das Dockerfile setzt LISTMONK_static_dir und LISTMONK_i18n_dir. Siehe thinkform/README.md.
+    build:
+      context: .
+      dockerfile: thinkform/Dockerfile
+    image: thinkform-listmonk:v6.2.0
     restart: unless-stopped
     networks:
       - dokploy-network
