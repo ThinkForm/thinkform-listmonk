@@ -15,6 +15,7 @@ import os
 MEDIA = 'https://listmonk-media.thinkform.studio'
 F = "Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 LOGO = "font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;"
+IMG = f'{MEDIA}/image.jpeg'  # Standardbild für alle Bild-Elemente (im Editor pro Ausgabe tauschen)
 SIDE = 40  # Innenabstand links/rechts (Figma: 48 Desktop, 24 Mobil)
 
 C = {
@@ -25,6 +26,11 @@ C = {
 
 doc = {}
 counter = [0]
+
+
+def track(url):
+    # Listmonk macht aus „https://…@TrackLink“ beim Versand einen gezählten Link (auch in Bildern und Buttons).
+    return url if url.endswith('@TrackLink') else f'{url}@TrackLink'
 
 
 def pad(top=0, bottom=0, side=SIDE, left=None, right=None):
@@ -55,18 +61,18 @@ def text(t, p, name, size=17, color=None, weight='normal'):
                         'props': {'markdown': False, 'text': t}}, name)
 
 
-def image(url, alt, href, p, name, width=None, height=None):
-    props = {'url': url, 'alt': alt, 'linkHref': href, 'contentAlignment': 'middle'}
+def image(url, alt, href, p, name, width=None, height=None, align='left'):
+    props = {'url': url, 'alt': alt, 'linkHref': track(href) if href else None, 'contentAlignment': 'middle'}
     if width:
         props['width'] = width
     if height:
         props['height'] = height
-    return add('Image', {'style': {'padding': p, 'textAlign': 'left'}, 'props': props}, name)
+    return add('Image', {'style': {'padding': p, 'textAlign': align}, 'props': props}, name)
 
 
 def button(label, url, p, name, bg, fg):
     return add('Button', {'style': {'fontSize': 17, 'fontWeight': 'bold', 'textAlign': 'left', 'padding': p},
-                          'props': {'text': label, 'url': url, 'buttonStyle': 'pill', 'size': 'large',
+                          'props': {'text': label, 'url': track(url), 'buttonStyle': 'pill', 'size': 'large',
                                     'buttonBackgroundColor': bg, 'buttonTextColor': fg, 'fullWidth': False}}, name)
 
 
@@ -81,7 +87,7 @@ def eyebrow(t, color=None, dot=False):
 
 def link(label, url):
     return (f'<p style="margin:0;font-family:{F};font-size:15px;font-weight:600;line-height:1.5;">'
-            f'<a href="{url}" style="color:{C["link"]};text-decoration:underline;">{label}</a>&nbsp;'
+            f'<a href="{track(url)}" style="color:{C["link"]};text-decoration:underline;">{label}</a>&nbsp;'
             f'<img src="{MEDIA}/arrow-link.png" width="16" height="16" alt="" '
             'style="display:inline-block;width:16px;height:16px;border:0;vertical-align:-3px;"></p>')
 
@@ -100,12 +106,13 @@ children.append(html(
     pad(40, 32), 'kopf'))
 
 # Intro
-children.append(heading('Impulse für die digitale Zukunft.', 'h1', pad(0, 16), 'intro-headline'))
-children.append(text('Hallo, schön, dass Sie dabei sind. In dieser Ausgabe geht es um Barrierefreiheit, skalierbare '
+# Persönliche Anrede mit dem Namen des Abonnenten (ohne Namen setzt Listmonk den Teil vor dem @ ein).
+children.append(heading('Hallo {{ .Subscriber.Name }},', 'h1', pad(0, 16), 'intro-anrede'))
+children.append(text('schön, dass Sie dabei sind. In dieser Ausgabe geht es um Barrierefreiheit, skalierbare '
                      'Design Systems und darum, wo KI im Produktalltag wirklich hilft.', pad(0, 40), 'intro-text'))
 
 # Artikel-Teaser groß
-children.append(image(f'{MEDIA}/beispiel-teaser-gross.jpg', 'Beschreibung des Bildes', 'https://thinkform.studio/insights/',
+children.append(image(IMG, 'Beschreibung des Bildes', 'https://thinkform.studio/insights/',
                       pad(0, 16), 'teaser-bild'))
 children.append(html(eyebrow('Insight · 5 Min. Lesezeit'), pad(0, 8), 'teaser-eyebrow'))
 children.append(heading('Barrierefreiheit wird Pflicht: Was das BFSG für Ihre Website bedeutet', 'h3', pad(0, 8),
@@ -122,7 +129,7 @@ children.append(add('Divider', {'style': {'padding': pad(8, 32)}, 'props': {'lin
 # Artikel-Teaser kompakt (2 Spalten: Bild 112 px + Text)
 def compact(nr, eyebrow_text, title, img):
     left = [image(img, 'Beschreibung des Bildes', 'https://thinkform.studio/insights/', pad(0, 0, 0), f'kompakt{nr}-bild',
-                  width=112, height=112)]
+                  width=112)]
     right = [
         html(eyebrow(eyebrow_text), pad(0, 6, 0), f'kompakt{nr}-eyebrow'),
         heading(title, 'h3', pad(0, 6, 0), f'kompakt{nr}-titel', weight='bold'),
@@ -136,16 +143,16 @@ def compact(nr, eyebrow_text, title, img):
 
 
 children.append(compact(1, 'Insight · 4 Min.', 'Design Systems skalieren: drei Lektionen aus der Praxis',
-                        f'{MEDIA}/beispiel-teaser-klein-1.jpg'))
+                        IMG))
 children.append(compact(2, 'Insight · 6 Min.', 'KI im Produktalltag: Wo ein RAG-System wirklich hilft',
-                        f'{MEDIA}/beispiel-teaser-klein-2.jpg'))
+                        IMG))
 
 # Trenner vor der Case Study
 children.append(add('Divider', {'style': {'padding': pad(0, 32)}, 'props': {'lineColor': C['line'], 'lineHeight': 1}},
                     'trenner-2'))
 
 # Case Study (Figma 1023:10520): immer genau eine pro Ausgabe. Bild 16:9, Meta, Titel, Satz, Link.
-children.append(image(f'{MEDIA}/beispiel-case-study.jpg', 'Beschreibung des Bildes',
+children.append(image(IMG, 'Beschreibung des Bildes',
                       'https://thinkform.studio/case-studies/', pad(0, 16), 'case-study-bild'))
 children.append(html(eyebrow('Case Study · Branche', C['link']), pad(0, 6), 'case-study-meta'))
 children.append(heading('Titel der Case Study', 'h3', pad(0, 6), 'case-study-titel', weight='bold'))
@@ -153,27 +160,32 @@ children.append(text('Kurzbeschreibung in einem Satz.', pad(0, 6), 'case-study-t
 children.append(html(link('Case Study ansehen', 'https://thinkform.studio/case-studies/'), pad(0, 40),
                      'case-study-link'))
 
-# Logo-Leiste (Figma 1025:19415): gleich breite Tabellenzellen, Logos max. 28 px hoch, PNG @2x.
-# Für drei Logos im Editor ein <td> löschen. Logos tauschen: PNG @2x hochladen, src und width anpassen.
-LOGOS = [('logo-mercedes', 'Mercedes-Benz', 100, 25), ('logo-rewe', 'REWE digital', 100, 18),
-         ('logo-stadtkoeln', 'Stadt Köln', 100, 22), ('logo-rhenag', 'rhenag', 96, 28)]
-# Zwei Paare als inline-block: Desktop eine Reihe mit 4 Logos, Handy (und Outlook) 2 × 2 wie in Figma.
-def logo_pair(pair):
-    cells = ''.join(
-        f'<td width="50%" align="center" valign="middle" style="height:48px;padding:0 4px;">'
-        f'<img src="{MEDIA}/{f}.png" width="{w}" alt="{alt}" '
-        f'style="display:block;margin:0 auto;width:100%;max-width:{w}px;height:auto;border:0;"></td>'
-        for f, alt, w, _h in pair)
-    return ('<div style="display:inline-block;width:100%;max-width:260px;vertical-align:middle;">'
-            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
-            f'style="table-layout:fixed;"><tr>{cells}</tr></table></div>')
-
-
+# Logo-Leiste (Figma 1025:19415): Überschrift + Logos als Bild-Elemente, damit sie sich im Editor tauschen lassen
+# (Bild-Element anklicken → URL / Upload). Spalten im Editor brechen auf dem Handy nicht um, deshalb 2 × 2
+# (= Figma mobil): zwei Zeilen mit je zwei Spalten. Logos als PNG @2x, im Element „Breite“ ca. 100 px.
+# Für drei Logos die zweite Zeile löschen und die erste auf drei Spalten stellen.
+# PNG statt SVG: Gmail und Outlook zeigen SVG-Bilder nicht an. Breite = Darstellung in px (max. 100 × 28).
+LOGOS = [('logo-mercedes', 'Mercedes-Benz', 100), ('logo-rewedigital', 'REWE digital', 100),
+         ('logo-stadtkoeln', 'Stadt Köln', 100), ('logo-rhenag', 'rhenag', 79)]
 children.append(html(
-    f'<p style="margin:0 0 16px 0;text-align:center;font-family:{F};font-size:12px;font-weight:500;line-height:1.2;'
-    f'letter-spacing:1.7px;text-transform:uppercase;color:{C["muted"]};">Marken, für die ich gearbeitet habe</p>'
-    f'<div style="text-align:center;font-size:0;line-height:0;">{logo_pair(LOGOS[:2])}{logo_pair(LOGOS[2:])}</div>',
-    pad(0, 40), 'logo-leiste'))
+    f'<p style="margin:0;text-align:center;font-family:{F};font-size:12px;font-weight:500;line-height:1.2;'
+    f'letter-spacing:1.7px;text-transform:uppercase;color:{C["muted"]};">Marken, für die ich gearbeitet habe</p>',
+    pad(0, 8), 'logos-titel'))
+
+
+def logo_row(nr, pair, bottom):
+    cols = [{'childrenIds': [image(f'{MEDIA}/{f}.png', alt, None, pad(10, 10, 0), f'logo-{nr}-{i + 1}', width=w,
+                                   align='center')]}
+            for i, (f, alt, w) in enumerate(pair)]
+    return add('ColumnsContainer', {
+        'style': {'padding': pad(0, bottom)},
+        'props': {'columnsCount': 2, 'columnsGap': 16, 'contentAlignment': 'middle',
+                  'columns': cols + [{'childrenIds': []}]},
+    }, f'logos-zeile{nr}')
+
+
+children.append(logo_row(1, LOGOS[:2], 0))
+children.append(logo_row(2, LOGOS[2:], 40))
 
 # Projektkapazität (dunkler Kasten)
 box = [
@@ -200,7 +212,7 @@ children.append(add('Container', {'style': {'padding': pad(0, 40)}, 'props': {'c
 def angebot(ton, bg, img, dot, eyebrow_color, head_color, text_color, btn_bg, btn_fg):
     n = f'angebot-{ton}'
     box = [
-        image(f'{MEDIA}/{img}', 'Beschreibung des Bildes', 'https://thinkform.studio/kontakt', pad(0, 16, 0), f'{n}-bild'),
+        image(img, 'Beschreibung des Bildes', 'https://thinkform.studio/kontakt', pad(0, 16, 0), f'{n}-bild'),
         html(eyebrow('Angebot', eyebrow_color, dot=dot), pad(0, 16, 0), f'{n}-eyebrow'),
         heading('Headline des Angebots', 'h1', pad(0, 16, 0), f'{n}-headline', color=head_color),
         text('Kurzer Teaser-Text.', pad(0, 16, 0), f'{n}-text', size=15, color=text_color),
@@ -211,9 +223,9 @@ def angebot(ton, bg, img, dot, eyebrow_color, head_color, text_color, btn_bg, bt
     return add('Container', {'style': {'padding': pad(0, 40)}, 'props': {'childrenIds': [inner_box]}}, n)
 
 
-children.append(angebot('orange', C['accent'], 'beispiel-angebot-orange.jpg', 'status-dot-dark', C['onGold'],
+children.append(angebot('orange', C['accent'], IMG, 'status-dot-dark', C['onGold'],
                         C['onGold'], '#2d2016', C['dark'], C['surface']))
-children.append(angebot('gold', C['dark'], 'beispiel-angebot-gold.jpg', 'status-dot-gold', '#d4b06a',
+children.append(angebot('gold', C['dark'], IMG, 'status-dot-gold', '#d4b06a',
                         C['darkText'], C['darkMuted'], C['gold'], C['onGold']))
 
 # Textblock mit Signatur
@@ -230,6 +242,7 @@ note_box = add('Container', {'style': {'backgroundColor': C['surface'], 'borderR
 children.append(add('Container', {'style': {'padding': pad(0, 48)}, 'props': {'childrenIds': [note_box]}}, 'hinweis'))
 
 # Footer (auf Sand, wirkt wie außerhalb der Karte). Abmeldelink und Browser-Ansicht sind Pflicht.
+# TrackView = Zählpixel für Öffnungen (visuelle Kampagnen haben kein Basis-Template, deshalb steht es hier).
 children.append(html(
     f'<div style="text-align:center;font-family:{F};">'
     f'<p style="margin:0 0 16px 0;{LOGO}"><span style="color:#22252b;">THINK</span><span style="color:{C["accent"]};">FORM</span></p>'
@@ -240,9 +253,12 @@ children.append(html(
     f'<p style="margin:0 0 16px 0;font-size:12px;font-weight:500;line-height:1.35;color:{C["footer"]};">Sie erhalten diese '
     f'E-Mail, weil Sie sich auf thinkform.studio für den Newsletter angemeldet haben.</p>'
     f'<p style="margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;"><a href="{{{{ UnsubscribeURL }}}}" '
-    f'style="color:#22252b;text-decoration:underline;">Newsletter abbestellen</a></p>'
+    f'style="color:#22252b;text-decoration:underline;">Newsletter abbestellen</a>&nbsp;&nbsp;&nbsp;&nbsp;'
+    f'<a href="{{{{ ManageURL }}}}" style="color:{C["footer"]};text-decoration:underline;">Einstellungen</a>&nbsp;&nbsp;&nbsp;&nbsp;'
+    f'<a href="{{{{ ArchiveURL }}}}" style="color:{C["footer"]};text-decoration:underline;">Alle Ausgaben</a></p>'
     f'<p style="margin:0;font-size:12px;font-weight:500;line-height:1.35;color:{C["footer"]};">ThinkForm Studio · 75 E 3rd St, '
-    f'Ste 7 · Sheridan, WY 82801<br>© {{{{ Date "2006" }}}} ThinkForm LLC. Alle Rechte vorbehalten.</p></div>',
+    f'Ste 7 · Sheridan, WY 82801<br>© {{{{ Date "2006" }}}} ThinkForm LLC. Alle Rechte vorbehalten.</p></div>'
+    '<span style="font-size:0;line-height:0;">{{ TrackView }}</span>',
     pad(32, 40, 24), 'footer', bg=C['sand']))
 
 doc = {'root': {'type': 'EmailLayout', 'data': {

@@ -10,7 +10,7 @@ FROM listmonk/listmonk:v6.2.0
 COPY thinkform/static /listmonk/thinkform-static
 COPY thinkform/i18n/dist /listmonk/thinkform-i18n
 
-# Greift, wenn die Listmonk-Version diese Variablen kennt. Sicherer zusätzlich im Start-Command:
-# ./listmonk --config '' --static-dir /listmonk/thinkform-static --i18n-dir /listmonk/thinkform-i18n
+# Entspricht --static-dir / --i18n-dir (seit v6.2.0 auch als Umgebungsvariable). Die Sprache muss in Listmonk
+# auf „Deutsch“ stehen (Einstellungen → Allgemein → Sprache), sonst gelten die englischen Texte.
 ENV LISTMONK_static_dir=/listmonk/thinkform-static
 ENV LISTMONK_i18n_dir=/listmonk/thinkform-i18n

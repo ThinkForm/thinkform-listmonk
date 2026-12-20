@@ -22,17 +22,15 @@ Design: Figma „ThinkForm – Startseite Entwurf“, Seite „Newsletter“ (Kn
 Listmonk liest Opt-in- und System-Mails nicht aus der Datenbank, sondern aus Dateien. Die Dateien unter
 `thinkform/static` überlagern die eingebauten Dateien über `--static-dir`; alles andere bleibt unverändert.
 
-1. In Dokploy für den Dienst `app` statt `image: listmonk/listmonk:latest` bauen:
-   ```yaml
-   app:
-     build:
-       context: .
-       dockerfile: thinkform/Dockerfile
-   ```
-   (Dafür muss das Compose aus diesem Git-Repo kommen, nicht als Raw-Compose.)
-2. Im Start-Command den letzten Aufruf ergänzen: `./listmonk --config '' --static-dir /listmonk/thinkform-static --i18n-dir /listmonk/thinkform-i18n`.
-3. In Listmonk unter Einstellungen → Allgemein die Sprache auf „Deutsch“ stellen (sonst bleiben Meldungen und Opt-in-Betreff englisch). Die Admin-Oberfläche ist dann ebenfalls deutsch.
-4. Deployen. Im Log steht dann `loading static files from: /listmonk/thinkform-static`.
+1. `docker-compose-custom.yml` (von Dokploy deployt) baut den Dienst `app` aus `thinkform/Dockerfile`
+   statt `listmonk/listmonk:latest` zu ziehen. Das Dockerfile setzt `LISTMONK_static_dir` und
+   `LISTMONK_i18n_dir`; der Start-Command bleibt unverändert.
+2. In Listmonk unter Einstellungen → Allgemein die Sprache auf „Deutsch“ stellen (sonst bleiben Meldungen und
+   Opt-in-Betreff englisch). Die Admin-Oberfläche ist dann ebenfalls deutsch.
+3. In Dokploy deployen. Im Log steht dann `loading static files from: /listmonk/thinkform-static` und
+   `loading i18n files from: /listmonk/thinkform-i18n`.
+4. Listmonk-Update: Version im Dockerfile anheben und die überschriebenen Vorlagen mit `static/` der neuen
+   Version vergleichen.
 
 Wichtig: `base.html` muss `<!doctype html>` in den ersten 256 Bytes enthalten. Sonst verschickt Listmonk
 System-Mails als Text. Der Marker steht deshalb im ersten Kommentar.
@@ -53,13 +51,46 @@ Kopf, Intro, Artikel-Teaser groß (Bild, Eyebrow, Titel, Text, Link), Trenner, A
 Case Study (Bild 16:9, Meta, Titel, Satz, Link), Logo-Leiste („Marken, für die ich gearbeitet habe“, 4 Logos),
 Projektkapazität (dunkler Kasten), Angebot in Orange (Standard) und Gold (hochwertig), Textblock mit Signatur,
 Button orange, Hinweis-Kasten, Footer.
-Eyebrows, Textlinks mit Pfeil, Zeitraum-Pill, Logo-Leiste, Kopf und Footer sind kleine HTML-Elemente (Text im HTML ändern).
-Bilder: unter „Medien“ hochladen und im Bild-Element die URL tauschen (Platzhalter `beispiel-*.jpg`).
-Logo-Leiste: Desktop eine Reihe, mobil und in Outlook 2 × 2. Für drei Logos ein `<td>` löschen; neue Logos als PNG @2x,
-höchstens 28 px hoch. Die Logos und Punkte (`logo-*.png`, `status-dot-dark.png`, `status-dot-gold.png`) liegen in
+Eyebrows, Textlinks mit Pfeil, Zeitraum-Pill, Kopf und Footer sind kleine HTML-Elemente (Text im HTML ändern).
+Bilder: unter „Medien“ hochladen und im Bild-Element die URL tauschen. Standardbild in der Vorlage:
+`https://listmonk-media.thinkform.studio/image.jpeg`. Kompakte Teaser haben nur eine feste Breite (112 px), damit
+das Bild nicht verzerrt; quadratische Bilder werden quadratisch.
+Anrede: Überschrift „Hallo {{ .Subscriber.Name }},“. Ohne Namen setzt Listmonk den Teil vor dem @ ein (info@ → „Info“).
+Logo-Leiste: Überschrift plus zwei Zeilen mit je zwei Bild-Elementen (2 × 2, Spalten im Editor brechen mobil nicht um).
+Logo tauschen: Bild-Element anklicken, Bild hochladen bzw. URL ändern, Breite ca. 100 px; Logos als PNG @2x,
+höchstens 28 px hoch dargestellt. Für drei Logos die zweite Zeile löschen und die erste auf drei Spalten stellen.
+Die Beispiel-Logos und Punkte (`logo-mercedes.png`, `logo-rewedigital.png`, `logo-stadtkoeln.png`, `logo-rhenag.png`, `status-dot-dark.png`, `status-dot-gold.png`; PNG, weil Gmail und Outlook kein SVG anzeigen) liegen in
 `static/public/static/thinkform/` und müssen auf listmonk-media.thinkform.studio hochgeladen werden.
 Grenzen des Editors: nur Systemschriften (keine Figtree), Überschriften nur fett/normal, keine runden Bildecken,
 Footer liegt in der Karte (Hintergrund Sand), feste Innenabstände von 40 px auch mobil.
+
+**Klicks und Öffnungen zählen:**
+- Links: `@TrackLink` an die URL hängen, z. B. `https://thinkform.studio/kontakt@TrackLink`. Das gilt für Buttons,
+  Bild-Links, Links in HTML-Elementen und Markdown-Links (`[Text](https://…@TrackLink)`). In der Vorlage
+  sind alle Inhaltslinks schon so gesetzt; Impressum und Datenschutz bewusst nicht.
+- Links im Fließtext: im Text-Element „Markdown“ einschalten. Achtung: Markdown setzt den Text in einen Absatz
+  mit eigenem Abstand oben und unten, deshalb ist es in der Vorlage aus.
+- Öffnungen: `{{ TrackView }}` steht unsichtbar im Footer (visuelle Kampagnen haben kein Basis-Template).
+  Nicht löschen, sonst zählt Listmonk keine Öffnungen.
+
+**Ausdrücke im Inhalt** (Text-, Überschrift-, HTML-Elemente, Betreff; Doku: listmonk.app/docs/templating):
+
+| Ausdruck | Ergebnis |
+|---|---|
+| `{{ .Subscriber.FirstName }}`, `{{ .Subscriber.Name }}`, `{{ .Subscriber.Email }}` | Vorname, Name, E-Mail. Achtung: Bei Anmeldungen ohne Namen setzt Listmonk den Teil vor dem @ als Namen. |
+| `{{ .Subscriber.Attribs.feld }}` | eigenes Attribut des Abonnenten |
+| `{{ .Campaign.Subject }}`, `{{ .Campaign.Name }}`, `{{ .Campaign.UUID }}` | Betreff, interner Name, ID der Kampagne |
+| `{{ MessageURL }}` | Ausgabe im Browser (Footer) |
+| `{{ UnsubscribeURL }}` | Abmelden (Footer, Pflicht) |
+| `{{ ManageURL }}` | Einstellungen/Listen verwalten (Footer) |
+| `{{ ArchiveURL }}` | öffentliches Archiv aller Ausgaben (Footer; Archiv in den Einstellungen aktivieren) |
+| `{{ OptinURL }}` | Bestätigungslink (nur bei Double-Opt-in-Kampagnen) |
+| `{{ TrackView }}` | Zählpixel für Öffnungen |
+| `https://…@TrackLink` / `{{ TrackLink "https://…" }}` | gezählter Link |
+| `{{ Date "02.01.2006" }}` | Datum beim Versand (Go-Format) |
+| `{{ Safe "<b>…</b>" }}` | HTML ohne Escaping |
+
+Dazu alle Sprig-Funktionen (`upper`, `default`, `trim` …), z. B. `{{ .Subscriber.Attribs.firma | default "Ihr Team" }}`.
 
 **HTML-Vorlage:** Kampagne mit Vorlage „ThinkForm Newsletter“ (campaign.tpl), Format „HTML“, Bausteine aus `bausteine.html`.
 Näher am Figma-Design, aber ohne Editor.
