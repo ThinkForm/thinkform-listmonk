@@ -6,7 +6,7 @@
   z. B. aus n8n nach der Bestätigung. Betreff in der Vorlage: „Willkommen beim ThinkForm-Newsletter“.
 */ -}}
 <!doctype html>
-<html lang="de">
+<html lang="de" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,11 @@
 <meta name="supported-color-schemes" content="light">
 <base target="_blank">
 <title>Willkommen beim ThinkForm-Newsletter</title>
+{{ Safe `<!--[if mso]>
+<noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+<style>body, table, td, p, a, span, h1, h2, h3, li { font-family: Arial, Helvetica, sans-serif !important; }</style>
+<![endif]-->` }}
+
 <style>
   @font-face { font-family: 'Figtree'; font-style: normal; font-weight: 300 900; src: url('https://thinkform.studio/fonts/figtree-variable.woff2') format('woff2'); }
   @font-face { font-family: 'Jost'; font-style: normal; font-weight: 100 900; src: url('https://thinkform.studio/fonts/jost-variable.woff2') format('woff2'); }
@@ -71,7 +76,7 @@
           <tr><td>
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="tf-btn"><tr>
               <td align="center" bgcolor="#ff5500" style="border-radius:999px;background:#ff5500;">
-                <a href="https://thinkform.studio/insights" style="display:inline-block;padding:16px 32px;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">Zu den Insights&nbsp;&nbsp;&nbsp;<img src="https://listmonk-media.thinkform.studio/arrow-white.png" width="20" height="20" alt="" style="display:inline-block;width:20px;height:20px;border:0;vertical-align:-4px;"></a>
+                <a href="https://thinkform.studio/insights" style="display:inline-block;padding:16px 32px;mso-padding-alt:0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">{{ Safe `<!--[if mso]><i style="mso-font-width:200%;mso-text-raise:24pt;" hidden>&emsp;</i><span style="mso-text-raise:12pt;"><![endif]-->` }}Zu den Insights&nbsp;&nbsp;&nbsp;<img src="https://listmonk-media.thinkform.studio/arrow-white.png" width="20" height="20" alt="" style="display:inline-block;width:20px;height:20px;border:0;vertical-align:-4px;">{{ Safe `<!--[if mso]></span><i style="mso-font-width:200%;" hidden>&emsp;&#8203;</i><![endif]-->` }}</a>
               </td>
             </tr></table>
           </td></tr>
