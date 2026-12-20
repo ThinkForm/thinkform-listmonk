@@ -22,7 +22,6 @@
 
 <style>
   @font-face { font-family: 'Figtree'; font-style: normal; font-weight: 300 900; src: url('https://thinkform.studio/fonts/figtree-variable.woff2') format('woff2'); }
-  @font-face { font-family: 'Jost'; font-style: normal; font-weight: 100 900; src: url('https://thinkform.studio/fonts/jost-variable.woff2') format('woff2'); }
   body { margin: 0; padding: 0; background: #e9e3d9; }
   /* Grundstile für Text aus dem Rich-Text-Editor; die Bausteine bringen eigene Inline-Styles mit. */
   .tf-body h1, .tf-body h2 { margin: 0 0 16px; font-family: Figtree, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 32px; font-weight: 500; line-height: 1.15; letter-spacing: -0.8px; color: #2d3239; }
@@ -54,7 +53,7 @@
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
           <tr><td class="tf-gap" style="padding:0 0 40px 0;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td align="left" style="white-space:nowrap;font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;"><span style="color:#2d3239;">THINK</span><span style="color:#ff5500;">FORM</span></td>
+              <td align="left" style="line-height:0;"><a href="https://thinkform.studio" style="display:inline-block;"><img src="https://listmonk-media.thinkform.studio/thinkform-logo.png" width="136" height="22" alt="ThinkForm" style="display:block;width:136px;height:22px;border:0;"></a></td>
               <td align="right" style="font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.35;color:#5f646d;">Newsletter</td>
             </tr></table>
           </td></tr>
@@ -76,7 +75,7 @@
         </table>
       </td></tr>
       <tr><td align="center" style="padding:32px 24px 0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-        <p style="margin:0 0 16px 0;font-family:Jost,'Arial Black',Arial,sans-serif;font-weight:900;font-size:18px;line-height:1.2;letter-spacing:-0.9px;"><span style="color:#22252b;">THINK</span><span style="color:#ff5500;">FORM</span></p>
+        <p style="margin:0 0 16px 0;line-height:0;"><a href="https://thinkform.studio" style="display:inline-block;"><img src="https://listmonk-media.thinkform.studio/thinkform-logo.png" width="136" height="22" alt="ThinkForm" style="display:inline-block;width:136px;height:22px;border:0;"></a></p>
         <p class="tf-links" style="margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;">
           <a href="https://thinkform.studio/impressum" style="color:#555961;text-decoration:underline;">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://thinkform.studio/datenschutz" style="color:#555961;text-decoration:underline;">Datenschutz</a>
         </p>

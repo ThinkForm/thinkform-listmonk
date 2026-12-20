@@ -11,13 +11,6 @@
   font-display: swap;
   src: url('thinkform/fonts/figtree-variable.woff2') format('woff2');
 }
-@font-face {
-  font-family: 'Jost';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('thinkform/fonts/jost-variable.woff2') format('woff2');
-}
 
 :root {
   --sand: #e9e3d9;
@@ -37,7 +30,6 @@
   --accent-tint: #fff1e9;
   --error: #d92d20;
   --font: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-logo: 'Jost', 'Figtree', sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -112,17 +104,8 @@ h3 {
   gap: 16px;
   margin: 0 0 40px;
 }
-.tf-logo,
-.tf-logo:hover {
-  font-family: var(--font-logo);
-  font-size: 18px;
-  font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: -0.05em;
-  text-decoration: none;
-  color: var(--text);
-}
-.tf-logo span + span { color: var(--accent); }
+.tf-logo { display: inline-block; line-height: 0; text-decoration: none; }
+.tf-logo img { display: block; width: 136px; height: 22px; }
 .tf-context {
   color: var(--muted);
   font-size: 0.75rem;
