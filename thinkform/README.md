@@ -43,6 +43,11 @@ System-Mails als Text. Der Marker steht deshalb im ersten Kommentar.
 - „Anmeldung bestätigt“ und „Abmeldung bestätigt“ verschickt Listmonk nicht selbst. Sie brauchen einen Auslöser,
   z. B. einen n8n-Workflow, der `POST /api/tx` mit `subscriber_email` und `template_id` aufruft.
 - Das Logo ist immer ein Bild (PNG @2x, 136 × 22 px), nie Text.
+- Dunkelmodus (Newsletter): Outlook (App, Web) zeigt `thinkform-logo-dark.png` (weißes „FORM“) und hält die Schrift
+  im orangefarbenen Button weiß (`[data-ogsc]`-Regeln). In `campaign.tpl` hält zusätzlich ein Gmail-Trick
+  (`u + .body`, Mischmodi) die Button-Schrift weiß. Gmail-Apps lassen keinen Logo-Tausch zu; die visuelle Vorlage hat
+  keinen eigenen `<head>`, dort greift nur Outlook. Apple Mail bleibt hell (`color-scheme: light`).
+  Das dunkle Logo muss wie das helle auf listmonk-media.thinkform.studio liegen.
 - Webfonts (Figtree von thinkform.studio) laden nur Apple Mail und iOS; Gmail und Outlook zeigen die Systemschrift.
 
 ## Newsletter verschicken
@@ -52,7 +57,7 @@ Die Ausgabe aus Figma ist vorbereitet; Bausteine im Editor duplizieren, verschie
 Kopf, Intro, Artikel-Teaser groß (Bild, Eyebrow, Titel, Text, Link), Trenner, Artikel-Teaser kompakt (2 Spalten),
 Case Study (Bild 16:9, Meta, Titel, Satz, Link), Logo-Leiste („Marken, für die ich gearbeitet habe“, 4 Logos),
 Projektkapazität (dunkler Kasten), Angebot in Orange (Standard) und Gold (hochwertig), Textblock mit Signatur,
-Button orange, Hinweis-Kasten, Footer.
+Button orange (HTML-Element: Text und Link im HTML ändern), Hinweis-Kasten, Footer.
 Eyebrows, Textlinks mit Pfeil, Zeitraum-Pill, Kopf und Footer sind kleine HTML-Elemente (Text im HTML ändern).
 Bilder: unter „Medien“ hochladen und im Bild-Element die URL tauschen. Standardbild in der Vorlage:
 `https://listmonk-media.thinkform.studio/image.jpeg`. Kompakte Teaser haben nur eine feste Breite (112 px), damit

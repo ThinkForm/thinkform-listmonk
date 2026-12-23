@@ -15,8 +15,18 @@ import os
 MEDIA = 'https://listmonk-media.thinkform.studio'
 F = "Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 # Logo immer als Bild (PNG @2x, 136 × 22 px), nie als Text.
-LOGO_IMG = (f'<a href="https://thinkform.studio" style="display:inline-block;"><img src="{MEDIA}/thinkform-logo.png" '
-            'width="136" height="22" alt="ThinkForm" style="display:block;width:136px;height:22px;border:0;"></a>')
+# Im Dunkelmodus (Outlook) tauscht DARK_CSS das Logo gegen thinkform-logo-dark.png (weißes „FORM“).
+LOGO_IMG = ('<a href="https://thinkform.studio" style="display:inline-block;">'
+            f'<img class="tf-logo-light" src="{MEDIA}/thinkform-logo.png" width="136" height="22" alt="ThinkForm" '
+            'style="display:block;width:136px;height:22px;border:0;">'
+            '<span class="tf-logo-dark" style="display:none;max-height:0;overflow:hidden;mso-hide:all;">'
+            f'<img src="{MEDIA}/thinkform-logo-dark.png" width="136" height="22" alt="ThinkForm" '
+            'style="display:block;width:136px;height:22px;border:0;mso-hide:all;"></span></a>')
+# Dunkelmodus: Outlook (App, Web) markiert umgefärbte Mails mit data-ogsc. Steht im Kopf-Element, weil der
+# visuelle Editor keinen eigenen <head> hat. Gmail-Apps färben ohne Hinweis um und bieten keinen Ansatzpunkt.
+DARK_CSS = ('<style>[data-ogsc] .tf-logo-light{display:none !important;}'
+            '[data-ogsc] .tf-logo-dark{display:block !important;max-height:none !important;overflow:visible !important;}'
+            '[data-ogsc] .tf-btn-label{color:#ffffff !important;}</style>')
 IMG = f'{MEDIA}/image.jpeg'  # Standardbild für alle Bild-Elemente (im Editor pro Ausgabe tauschen)
 SIDE = 40  # Innenabstand links/rechts (Figma: 48 Desktop, 24 Mobil)
 
@@ -100,6 +110,7 @@ children = []
 month = ('{{ index (list "Januar" "Februar" "März" "April" "Mai" "Juni" "Juli" "August" "September" "Oktober" '
          '"November" "Dezember") (sub (atoi (Date "1")) 1) }} {{ Date "2006" }}')
 children.append(html(
+    DARK_CSS +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
     f'<td align="left" style="line-height:0;">{LOGO_IMG}</td>'
     f'<td align="right" style="font-family:{F};font-size:12px;font-weight:500;line-height:1.35;color:{C["muted"]};">'
@@ -236,7 +247,17 @@ children.append(text('Wenn Sie etwas beschäftigt, das ich aufgreifen soll, antw
 children.append(text('Oliver Kierepka', pad(0, 48), 'textblock-signatur'))
 
 # Weitere Bausteine zum Kopieren: orangefarbener Button und Hinweis-Kasten
-children.append(button('Button-Text →', 'https://thinkform.studio/', pad(0, 40), 'button-orange', C['accent'], '#ffffff'))
+# Orangefarbener Button als HTML-Element: Die Schrift trägt die Klasse tf-btn-label und bleibt so im Dunkelmodus
+# (Outlook) weiß. Ein Button-Element des Editors bekommt keine Klasse. Text und Link im HTML ändern.
+children.append(html(
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+    f'<td align="center" bgcolor="{C["accent"]}" style="border-radius:999px;background:{C["accent"]};padding:16px 32px;">'
+    f'<a href="{track('https://thinkform.studio/')}" class="tf-btn-label" style="font-family:{F};font-size:17px;'
+    'font-weight:700;line-height:20px;color:#ffffff;text-decoration:none;">'
+    '<span class="tf-btn-label" style="color:#ffffff;">Button-Text</span>&nbsp;&nbsp;&nbsp;'
+    f'<img src="{MEDIA}/arrow-white.png" width="20" height="20" alt="" '
+    'style="display:inline-block;width:20px;height:20px;border:0;vertical-align:-4px;"></a></td></tr></table>',
+    pad(0, 40), 'button-orange'))
 note = [text('Hinweistext, z. B. für Termine oder Änderungen.', pad(16, 16, 20), 'hinweis-text', size=15)]
 note_box = add('Container', {'style': {'backgroundColor': C['surface'], 'borderRadius': 12, 'padding': pad(0, 0, 0)},
                              'props': {'childrenIds': note}}, 'hinweis-kasten')

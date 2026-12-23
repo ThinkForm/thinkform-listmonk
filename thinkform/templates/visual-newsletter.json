@@ -53,7 +53,7 @@
         }
       },
       "props": {
-        "contents": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td align=\"left\" style=\"line-height:0;\"><a href=\"https://thinkform.studio\" style=\"display:inline-block;\"><img src=\"https://listmonk-media.thinkform.studio/thinkform-logo.png\" width=\"136\" height=\"22\" alt=\"ThinkForm\" style=\"display:block;width:136px;height:22px;border:0;\"></a></td><td align=\"right\" style=\"font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.35;color:#5f646d;\">Newsletter · {{ index (list \"Januar\" \"Februar\" \"März\" \"April\" \"Mai\" \"Juni\" \"Juli\" \"August\" \"September\" \"Oktober\" \"November\" \"Dezember\") (sub (atoi (Date \"1\")) 1) }} {{ Date \"2006\" }}</td></tr></table>"
+        "contents": "<style>[data-ogsc] .tf-logo-light{display:none !important;}[data-ogsc] .tf-logo-dark{display:block !important;max-height:none !important;overflow:visible !important;}[data-ogsc] .tf-btn-label{color:#ffffff !important;}</style><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td align=\"left\" style=\"line-height:0;\"><a href=\"https://thinkform.studio\" style=\"display:inline-block;\"><img class=\"tf-logo-light\" src=\"https://listmonk-media.thinkform.studio/thinkform-logo.png\" width=\"136\" height=\"22\" alt=\"ThinkForm\" style=\"display:block;width:136px;height:22px;border:0;\"><span class=\"tf-logo-dark\" style=\"display:none;max-height:0;overflow:hidden;mso-hide:all;\"><img src=\"https://listmonk-media.thinkform.studio/thinkform-logo-dark.png\" width=\"136\" height=\"22\" alt=\"ThinkForm\" style=\"display:block;width:136px;height:22px;border:0;mso-hide:all;\"></span></a></td><td align=\"right\" style=\"font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.35;color:#5f646d;\">Newsletter · {{ index (list \"Januar\" \"Februar\" \"März\" \"April\" \"Mai\" \"Juni\" \"Juli\" \"August\" \"September\" \"Oktober\" \"November\" \"Dezember\") (sub (atoi (Date \"1\")) 1) }} {{ Date \"2006\" }}</td></tr></table>"
       }
     }
   },
@@ -1184,12 +1184,9 @@
     }
   },
   "block-tf-57-button-orange": {
-    "type": "Button",
+    "type": "Html",
     "data": {
       "style": {
-        "fontSize": 17,
-        "fontWeight": "bold",
-        "textAlign": "left",
         "padding": {
           "top": 0,
           "bottom": 40,
@@ -1198,13 +1195,7 @@
         }
       },
       "props": {
-        "text": "Button-Text →",
-        "url": "https://thinkform.studio/@TrackLink",
-        "buttonStyle": "pill",
-        "size": "large",
-        "buttonBackgroundColor": "#ff5500",
-        "buttonTextColor": "#ffffff",
-        "fullWidth": false
+        "contents": "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td align=\"center\" bgcolor=\"#ff5500\" style=\"border-radius:999px;background:#ff5500;padding:16px 32px;\"><a href=\"https://thinkform.studio/@TrackLink\" class=\"tf-btn-label\" style=\"font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;font-weight:700;line-height:20px;color:#ffffff;text-decoration:none;\"><span class=\"tf-btn-label\" style=\"color:#ffffff;\">Button-Text</span>&nbsp;&nbsp;&nbsp;<img src=\"https://listmonk-media.thinkform.studio/arrow-white.png\" width=\"20\" height=\"20\" alt=\"\" style=\"display:inline-block;width:20px;height:20px;border:0;vertical-align:-4px;\"></a></td></tr></table>"
       }
     }
   },
@@ -1279,7 +1270,7 @@
         "backgroundColor": "#e9e3d9"
       },
       "props": {
-        "contents": "<div style=\"text-align:center;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;\"><div style=\"margin:0 0 16px 0;line-height:0;text-align:center;\"><table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td><a href=\"https://thinkform.studio\" style=\"display:inline-block;\"><img src=\"https://listmonk-media.thinkform.studio/thinkform-logo.png\" width=\"136\" height=\"22\" alt=\"ThinkForm\" style=\"display:block;width:136px;height:22px;border:0;\"></a></td></tr></table></div><p style=\"margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"{{ MessageURL }}\" style=\"color:#555961;text-decoration:underline;\">Im Browser ansehen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"https://thinkform.studio/impressum\" style=\"color:#555961;text-decoration:underline;\">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"https://thinkform.studio/datenschutz\" style=\"color:#555961;text-decoration:underline;\">Datenschutz</a></p><p style=\"margin:0 0 16px 0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;\">Sie erhalten diese E-Mail, weil Sie sich auf thinkform.studio für den Newsletter angemeldet haben.</p><p style=\"margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"{{ UnsubscribeURL }}\" style=\"color:#22252b;text-decoration:underline;\">Newsletter abbestellen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"{{ ManageURL }}\" style=\"color:#555961;text-decoration:underline;\">Einstellungen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"{{ ArchiveURL }}\" style=\"color:#555961;text-decoration:underline;\">Alle Ausgaben</a></p><p style=\"margin:0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;\">ThinkForm Studio · 75 E 3rd St, Ste 7 · Sheridan, WY 82801<br>© {{ Date \"2006\" }} ThinkForm LLC. Alle Rechte vorbehalten.</p></div><span style=\"font-size:0;line-height:0;\">{{ TrackView }}</span>"
+        "contents": "<div style=\"text-align:center;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;\"><div style=\"margin:0 0 16px 0;line-height:0;text-align:center;\"><table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td><a href=\"https://thinkform.studio\" style=\"display:inline-block;\"><img class=\"tf-logo-light\" src=\"https://listmonk-media.thinkform.studio/thinkform-logo.png\" width=\"136\" height=\"22\" alt=\"ThinkForm\" style=\"display:block;width:136px;height:22px;border:0;\"><span class=\"tf-logo-dark\" style=\"display:none;max-height:0;overflow:hidden;mso-hide:all;\"><img src=\"https://listmonk-media.thinkform.studio/thinkform-logo-dark.png\" width=\"136\" height=\"22\" alt=\"ThinkForm\" style=\"display:block;width:136px;height:22px;border:0;mso-hide:all;\"></span></a></td></tr></table></div><p style=\"margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"{{ MessageURL }}\" style=\"color:#555961;text-decoration:underline;\">Im Browser ansehen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"https://thinkform.studio/impressum\" style=\"color:#555961;text-decoration:underline;\">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"https://thinkform.studio/datenschutz\" style=\"color:#555961;text-decoration:underline;\">Datenschutz</a></p><p style=\"margin:0 0 16px 0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;\">Sie erhalten diese E-Mail, weil Sie sich auf thinkform.studio für den Newsletter angemeldet haben.</p><p style=\"margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;\"><a href=\"{{ UnsubscribeURL }}\" style=\"color:#22252b;text-decoration:underline;\">Newsletter abbestellen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"{{ ManageURL }}\" style=\"color:#555961;text-decoration:underline;\">Einstellungen</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href=\"{{ ArchiveURL }}\" style=\"color:#555961;text-decoration:underline;\">Alle Ausgaben</a></p><p style=\"margin:0;font-size:12px;font-weight:500;line-height:1.35;color:#555961;\">ThinkForm Studio · 75 E 3rd St, Ste 7 · Sheridan, WY 82801<br>© {{ Date \"2006\" }} ThinkForm LLC. Alle Rechte vorbehalten.</p></div><span style=\"font-size:0;line-height:0;\">{{ TrackView }}</span>"
       }
     }
   }

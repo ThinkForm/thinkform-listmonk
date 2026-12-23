@@ -28,6 +28,13 @@
   .tf-body p { margin: 0 0 16px; }
   .tf-body a { color: #c74200; font-weight: 600; }
   .tf-body img { max-width: 100%; height: auto; }
+  /* Dunkelmodus. Outlook (App, Web) markiert umgefärbte Mails mit data-ogsc: helles Logo gegen das dunkle tauschen, Button-Schrift weiß halten. */
+  [data-ogsc] .tf-logo-light { display: none !important; }
+  [data-ogsc] .tf-logo-dark { display: block !important; max-height: none !important; overflow: visible !important; }
+  [data-ogsc] .tf-btn-label { color: #ffffff !important; }
+  /* Gmail-Apps färben ohne Hinweis um. Die doppelte Mischung hebt die Umfärbung der Button-Schrift wieder auf (nur Gmail, wegen „u + .body“). */
+  u + .body .tf-blend-screen { background: #000000; mix-blend-mode: screen; }
+  u + .body .tf-blend-diff { background: #000000; mix-blend-mode: difference; }
   @media (max-width: 600px) {
     .tf-outer { padding: 16px 12px 32px !important; }
     .tf-card { padding: 24px !important; }
@@ -42,7 +49,7 @@
   }
 </style>
 </head>
-<body style="margin:0;padding:0;background:#e9e3d9;">
+<body class="body" style="margin:0;padding:0;background:#e9e3d9;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e9e3d9" style="background:#e9e3d9;">
   <tr><td align="center" class="tf-outer" style="padding:56px 16px;">
     <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;">
@@ -50,7 +57,7 @@
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
           <tr><td class="tf-gap" style="padding:0 0 40px 0;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td align="left" style="line-height:0;"><a href="https://thinkform.studio" style="display:inline-block;"><img src="https://listmonk-media.thinkform.studio/thinkform-logo.png" width="136" height="22" alt="ThinkForm" style="display:block;width:136px;height:22px;border:0;"></a></td>
+              <td align="left" style="line-height:0;"><a href="https://thinkform.studio" style="display:inline-block;"><img class="tf-logo-light" src="https://listmonk-media.thinkform.studio/thinkform-logo.png" width="136" height="22" alt="ThinkForm" style="display:block;width:136px;height:22px;border:0;"><span class="tf-logo-dark" style="display:none;max-height:0;overflow:hidden;mso-hide:all;"><img src="https://listmonk-media.thinkform.studio/thinkform-logo-dark.png" width="136" height="22" alt="ThinkForm" style="display:block;width:136px;height:22px;border:0;mso-hide:all;"></span></a></td>
               <td align="right" style="font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.35;color:#5f646d;">Newsletter · {{ index (list "Januar" "Februar" "März" "April" "Mai" "Juni" "Juli" "August" "September" "Oktober" "November" "Dezember") (sub (atoi (Date "1")) 1) }} {{ Date "2006" }}</td>
             </tr></table>
           </td></tr>
@@ -60,7 +67,7 @@
         </table>
       </td></tr>
       <tr><td align="center" style="padding:32px 24px 0;font-family:Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-        <p style="margin:0 0 16px 0;line-height:0;"><a href="https://thinkform.studio" style="display:inline-block;"><img src="https://listmonk-media.thinkform.studio/thinkform-logo.png" width="136" height="22" alt="ThinkForm" style="display:inline-block;width:136px;height:22px;border:0;"></a></p>
+        <div style="margin:0 0 16px 0;line-height:0;text-align:center;"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td style="line-height:0;"><a href="https://thinkform.studio" style="display:inline-block;"><img class="tf-logo-light" src="https://listmonk-media.thinkform.studio/thinkform-logo.png" width="136" height="22" alt="ThinkForm" style="display:block;width:136px;height:22px;border:0;"><span class="tf-logo-dark" style="display:none;max-height:0;overflow:hidden;mso-hide:all;"><img src="https://listmonk-media.thinkform.studio/thinkform-logo-dark.png" width="136" height="22" alt="ThinkForm" style="display:block;width:136px;height:22px;border:0;mso-hide:all;"></span></a></td></tr></table></div>
         <p class="tf-links" style="margin:0 0 16px 0;font-size:15px;font-weight:600;line-height:1.5;">
           <a href="{{ MessageURL }}" style="color:#555961;text-decoration:underline;">Im Browser ansehen</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://thinkform.studio/impressum" style="color:#555961;text-decoration:underline;">Impressum</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://thinkform.studio/datenschutz" style="color:#555961;text-decoration:underline;">Datenschutz</a>
         </p>
